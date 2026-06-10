@@ -1,0 +1,1419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Quoting — Top Deck</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.10.0/dist/tabler-icons.min.css">
+<style>
+:root{
+  --bg:#fff;--bg2:#f8fafc;--bg3:#f1f5f9;--text:#0f172a;--text2:#64748b;--text3:#94a3b8;
+  --border:rgba(15,23,42,.08);--border2:rgba(15,23,42,.15);
+  --blue:#1d4ed8;--blue-bg:#eff6ff;--blue-b:#bfdbfe;
+  --green:#15803d;--green-bg:#f0fdf4;--green-b:#86efac;
+  --amber:#b45309;--amber-bg:#fffbeb;--amber-b:#fcd34d;
+  --red:#b91c1c;--red-bg:#fef2f2;--red-b:#fca5a5;
+  --purple:#7c3aed;--purple-bg:#f5f3ff;--purple-b:#ddd6fe;
+  --r:8px;--r2:12px;--r3:16px;
+}
+@media(prefers-color-scheme:dark){:root{
+  --bg:#0f172a;--bg2:#1e293b;--bg3:#0a0f1e;--text:#f1f5f9;--text2:#94a3b8;--text3:#475569;
+  --border:rgba(241,245,249,.07);--border2:rgba(241,245,249,.14);
+  --blue:#60a5fa;--blue-bg:#1e3a5f;--blue-b:#1e40af;
+  --green:#4ade80;--green-bg:#14532d;--green-b:#166534;
+  --amber:#fbbf24;--amber-bg:#451a03;--amber-b:#78350f;
+  --red:#f87171;--red-bg:#450a0a;--red-b:#7f1d1d;
+  --purple:#a78bfa;--purple-bg:#2e1065;--purple-b:#4c1d95;
+}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg3);color:var(--text);font-size:14px;line-height:1.5;min-height:100vh}
+.hdr{background:var(--bg);border-bottom:1px solid var(--border);padding:0 14px;height:50px;display:flex;align-items:center;gap:8px;position:sticky;top:0;z-index:100}
+.logo{font-size:15px;font-weight:800;display:flex;align-items:center;gap:6px}
+.logo span{color:var(--green)}
+.hdr-r{margin-left:auto;display:flex;gap:6px;align-items:center}
+.nav{background:var(--bg);border-bottom:1px solid var(--border);display:flex;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nb{padding:10px 13px;font-size:12px;border:none;background:transparent;color:var(--text2);cursor:pointer;white-space:nowrap;border-bottom:2px solid transparent;display:flex;align-items:center;gap:4px;flex-shrink:0;font-weight:600}
+.nb.on{color:var(--blue);border-bottom-color:var(--blue)}
+.main{max-width:720px;margin:0 auto;padding:14px}
+.page{display:none}.page.on{display:block}
+.card{background:var(--bg);border:1px solid var(--border);border-radius:var(--r2);padding:14px 16px;margin-bottom:10px}
+.sec{font-size:10px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:9px}
+.lbl{font-size:11px;color:var(--text2);font-weight:700;display:block;margin-bottom:4px}
+input[type=text],select,textarea{background:var(--bg2);border:1px solid var(--border2);border-radius:var(--r);padding:8px 11px;font-size:13px;color:var(--text);width:100%;outline:none;font-family:inherit;transition:border-color .15s}
+input[type=text]:focus,select:focus,textarea:focus{border-color:var(--blue)}
+button{background:var(--bg);border:1px solid var(--border2);border-radius:var(--r);padding:8px 14px;font-size:13px;color:var(--text);cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;transition:all .15s}
+button:hover{background:var(--bg2)}
+.btn-p{background:var(--blue);color:#fff;border-color:var(--blue)}.btn-p:hover{opacity:.9;background:var(--blue)}
+.btn-g{background:var(--green-bg);color:var(--green);border-color:var(--green-b)}
+.btn-a{background:var(--amber-bg);color:var(--amber);border-color:var(--amber-b)}
+.fr{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid var(--border);font-size:13px;gap:8px;flex-wrap:wrap}
+.fr:last-child{border-bottom:none}
+.fl{color:var(--text2);font-size:12px}
+.fv{font-weight:600;text-align:right}
+.bdg{display:inline-flex;align-items:center;gap:3px;font-size:11px;padding:2px 8px;border-radius:20px;font-weight:700}
+.bg{background:var(--green-bg);color:var(--green)}.br{background:var(--red-bg);color:var(--red)}
+.ba{background:var(--amber-bg);color:var(--amber)}.bb{background:var(--blue-bg);color:var(--blue)}
+.bgr{background:var(--bg2);color:var(--text2)}.bpu{background:var(--purple-bg);color:var(--purple)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:9px;margin-bottom:11px}
+.mg{display:grid;grid-template-columns:repeat(auto-fit,minmax(80px,1fr));gap:6px;margin-bottom:12px}
+.met{background:var(--bg2);border-radius:var(--r);padding:9px 10px;text-align:center}
+.ml{font-size:10px;color:var(--text2);font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin-bottom:3px}
+.mv{font-size:20px;font-weight:900;color:var(--text)}
+.vrd{border-radius:var(--r2);padding:12px 15px;margin-bottom:12px;display:flex;align-items:flex-start;gap:10px}
+.vrd-pass{background:var(--green-bg);border:1.5px solid var(--green-b)}
+.vrd-warn{background:var(--amber-bg);border:1.5px solid var(--amber-b)}
+.vrd-fail{background:var(--red-bg);border:1.5px solid var(--red-b)}
+/* tabs */
+.vts{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:12px}
+.vt{padding:5px 11px;border-radius:var(--r);font-size:12px;border:1px solid var(--border);background:var(--bg2);color:var(--text2);cursor:pointer;font-weight:600}
+.vt.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.vtc{display:none}.vtc.on{display:block}
+/* mode btns */
+.mode-btn{padding:6px 14px;border-radius:var(--r);font-size:12px;font-weight:700;cursor:pointer;border:1.5px solid var(--border2);background:var(--bg2);color:var(--text2)}
+.mode-btn.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+/* acc item */
+.acc-item{background:var(--bg2);border-radius:var(--r);padding:10px 12px;margin-bottom:7px;border-left:3px solid var(--amber-b)}
+/* OD warning */
+.od-warn{background:var(--amber-bg);border:1px solid var(--amber-b);border-radius:var(--r);padding:10px 13px;margin-top:9px;font-size:13px}
+.od-flag{background:var(--red-bg);border:1px solid var(--red-b);border-radius:var(--r);padding:10px 13px;margin-top:6px;font-size:13px}
+.od-ok{background:var(--green-bg);border:1px solid var(--green-b);border-radius:var(--r);padding:10px 13px;margin-top:6px;font-size:13px}
+/* TD history */
+.td-hist{background:var(--purple-bg);border:1px solid var(--purple-b);border-radius:var(--r2);padding:12px 14px;margin-bottom:10px}
+/* empty */
+.empty{text-align:center;padding:2rem 1rem;color:var(--text2)}
+/* hr row */
+.hr{display:flex;align-items:center;gap:8px;padding:9px 6px;border-bottom:1px solid var(--border);cursor:pointer;border-radius:var(--r)}
+.hr:hover{background:var(--bg2)}.hr:last-child{border-bottom:none}
+@media(max-width:580px){.main{padding:10px}.card{padding:12px 13px}.mg{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="hdr">
+  <div class="logo">💰 <span>Quoting</span></div>
+  <div style="font-size:11px;color:var(--text2);margin-left:3px">Top Deck</div>
+  <div class="hdr-r">
+    <a href="vetting.html" style="font-size:12px;padding:5px 10px;background:var(--blue-bg);color:var(--blue);border-radius:var(--r);border:1px solid var(--blue-b);text-decoration:none;display:flex;align-items:center;gap:4px"><i class="ti ti-shield-check"></i> Vetting</a>
+  </div>
+</div>
+
+<div class="nav">
+  <button class="nb on" data-p="rates" onclick="gp('rates',this)"><i class="ti ti-calculator"></i> Rate checker</button>
+  <button class="nb" data-p="quote" onclick="gp('quote',this)"><i class="ti ti-file-dollar"></i> Build quote</button>
+  <button class="nb" data-p="shipper" onclick="gp('shipper',this)"><i class="ti ti-send"></i> Shipper quote</button>
+  <button class="nb" data-p="profiles" onclick="gp('profiles',this)"><i class="ti ti-settings"></i> My cost profiles</button>
+  <button class="nb" data-p="lanes" onclick="gp('lanes',this)"><i class="ti ti-map-route"></i> My lanes</button>
+  <button class="nb" data-p="tools" onclick="gp('tools',this)"><i class="ti ti-calculator"></i> FSC &amp; FX</button>
+</div>
+
+<div class="main">
+
+<!-- ══ RATE CHECKER ══ -->
+<div id="p-rates" class="page on">
+  <div class="card">
+    <div class="sec">Check a rate</div>
+    <div class="grid2">
+      <div><label class="lbl">Origin city, state</label><input type="text" id="rc-orig" placeholder="e.g. Dallas, TX"></div>
+      <div><label class="lbl">Destination city, state</label><input type="text" id="rc-dest" placeholder="e.g. Chicago, IL"></div>
+      <div><label class="lbl">Equipment</label>
+        <select id="rc-equip" onchange="updateRCFields()">
+          <option value="dryvan">Dry van (53ft)</option>
+          <option value="reefer">Reefer / temp control</option>
+          <option value="flatbed">Flatbed</option>
+          <option value="stepdeck">Step deck</option>
+          <option value="hotshot">Hot shot</option>
+          <option value="ltl">LTL / Partial</option>
+          <option value="tridem">Tridem / Heavy haul</option>
+        </select>
+      </div>
+      <div><label class="lbl">Weight (lbs)</label><input type="text" id="rc-weight" placeholder="e.g. 42000"></div>
+      <div id="rc-temp-f" style="display:none"><label class="lbl">Temp required (°F)</label><input type="text" id="rc-temp" placeholder="e.g. 34-38°F"></div>
+      <div id="rc-class-f" style="display:none"><label class="lbl">Freight class</label>
+        <select id="rc-class">
+          <option value="50">50</option><option value="55">55</option><option value="60">60</option>
+          <option value="65">65</option><option value="70">70</option><option value="77.5">77.5</option>
+          <option value="85">85</option><option value="92.5">92.5</option><option value="100">100</option>
+          <option value="110">110</option><option value="125">125</option><option value="150">150</option>
+          <option value="175">175</option><option value="200">200</option>
+        </select>
+      </div>
+      <div><label class="lbl">Carrier quote to check ($) <span style="font-weight:400;color:var(--text3)">optional</span></label><input type="text" id="rc-cquote" placeholder="What carrier quoted you"></div>
+    </div>
+
+    <!-- OD dimensions for flatbed/step/tridem -->
+    <div id="rc-od-section" style="display:none;background:var(--amber-bg);border:1px solid var(--amber-b);border-radius:var(--r);padding:12px;margin-bottom:10px">
+      <div style="font-size:12px;font-weight:700;color:var(--amber);margin-bottom:9px"><i class="ti ti-ruler"></i> Enter load dimensions to check permit requirements</div>
+      <div class="grid2" style="margin-bottom:0">
+        <div><label class="lbl">Length (ft)</label><input type="text" id="rc-len" placeholder="e.g. 48" oninput="checkOD()"></div>
+        <div><label class="lbl">Width (ft)</label><input type="text" id="rc-wid" placeholder="e.g. 8.5" oninput="checkOD()"></div>
+        <div><label class="lbl">Height (ft)</label><input type="text" id="rc-hgt" placeholder="e.g. 13.5" oninput="checkOD()"></div>
+        <div><label class="lbl">GVW (lbs)</label><input type="text" id="rc-gvw" placeholder="e.g. 80000" oninput="checkOD()"></div>
+        <div><label class="lbl">Single axle (lbs)</label><input type="text" id="rc-sax" placeholder="e.g. 20000" oninput="checkOD()"></div>
+        <div><label class="lbl">Tandem axle (lbs)</label><input type="text" id="rc-tax" placeholder="e.g. 34000" oninput="checkOD()"></div>
+      </div>
+      <div id="od-result" style="margin-top:9px"></div>
+    </div>
+
+    <button class="btn-p" onclick="runRC()" style="width:100%;justify-content:center;padding:11px"><i class="ti ti-search"></i> Calculate rate</button>
+  </div>
+
+  <div id="rc-loading" style="display:none;text-align:center;padding:2.5rem;color:var(--text2)">
+    <i class="ti ti-loader" style="font-size:24px;display:block;margin-bottom:8px"></i>Calculating route...
+  </div>
+  <div id="rc-err" style="display:none;background:var(--red-bg);color:var(--red);border:1px solid var(--red-b);border-radius:var(--r);padding:10px 13px;font-size:13px;margin-bottom:10px"></div>
+
+  <div id="rc-results" style="display:none">
+    <!-- Route -->
+    <div class="card" style="background:var(--blue-bg);border-color:var(--blue-b)">
+      <div style="display:flex;gap:10px;align-items:center;margin-bottom:9px;flex-wrap:wrap">
+        <div style="flex:1;min-width:80px"><div style="font-size:10px;color:var(--blue);font-weight:700;text-transform:uppercase;margin-bottom:2px">Origin</div><div style="font-weight:800;font-size:14px" id="rc-o-lbl">—</div></div>
+        <div style="text-align:center;flex-shrink:0"><i class="ti ti-arrow-right" style="font-size:20px;color:var(--blue)"></i><div style="font-size:12px;color:var(--blue);font-weight:800" id="rc-mi-lbl">— mi</div></div>
+        <div style="flex:1;min-width:80px;text-align:right"><div style="font-size:10px;color:var(--blue);font-weight:700;text-transform:uppercase;margin-bottom:2px">Destination</div><div style="font-weight:800;font-size:14px" id="rc-d-lbl">—</div></div>
+      </div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;font-size:12px;border-top:1px solid var(--blue-b);padding-top:8px">
+        <div><span style="color:var(--blue);font-weight:700">Drive</span><div style="font-weight:700" id="rc-time">—</div></div>
+        <div><span style="color:var(--blue);font-weight:700">Transit</span><div style="font-weight:700" id="rc-transit">—</div></div>
+        <div><span style="color:var(--blue);font-weight:700">Equipment</span><div style="font-weight:700" id="rc-eq-lbl">—</div></div>
+        <div><span style="color:var(--blue);font-weight:700">Weight</span><div style="font-weight:700" id="rc-wt-lbl">—</div></div>
+      </div>
+    </div>
+
+    <!-- Market range -->
+    <div class="card">
+      <div class="sec">Current market rate range — June 2026</div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:9px">
+        <div style="background:var(--green-bg);border:1px solid var(--green-b);border-radius:var(--r);padding:11px;text-align:center">
+          <div style="font-size:10px;color:var(--green);font-weight:700;margin-bottom:3px">LOW</div>
+          <div style="font-size:22px;font-weight:900;color:var(--green)" id="rc-low">—</div>
+          <div style="font-size:11px;color:var(--text2)" id="rc-low-pm">—</div>
+        </div>
+        <div style="background:var(--blue-bg);border:2px solid var(--blue);border-radius:var(--r);padding:11px;text-align:center">
+          <div style="font-size:10px;color:var(--blue);font-weight:700;margin-bottom:3px">MARKET</div>
+          <div style="font-size:22px;font-weight:900;color:var(--blue)" id="rc-mid">—</div>
+          <div style="font-size:11px;color:var(--text2)" id="rc-mid-pm">—</div>
+        </div>
+        <div style="background:var(--amber-bg);border:1px solid var(--amber-b);border-radius:var(--r);padding:11px;text-align:center">
+          <div style="font-size:10px;color:var(--amber);font-weight:700;margin-bottom:3px">HIGH</div>
+          <div style="font-size:22px;font-weight:900;color:var(--amber)" id="rc-high">—</div>
+          <div style="font-size:11px;color:var(--text2)" id="rc-high-pm">—</div>
+        </div>
+      </div>
+      <div id="rc-notes" style="font-size:12px;color:var(--text2)"></div>
+    </div>
+
+    <!-- Carrier quote verdict -->
+    <div id="rc-verdict" style="display:none;margin-bottom:10px"></div>
+
+    <!-- TD historical rates -->
+    <div id="rc-td-hist" style="display:none" class="td-hist">
+      <div style="font-size:11px;font-weight:700;color:var(--purple);text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px">📊 Top Deck historical rates on this lane</div>
+      <div id="rc-td-content"></div>
+    </div>
+
+    <!-- Permit breakdown -->
+    <div id="rc-permits" style="display:none"></div>
+
+    <!-- Actions -->
+    <div style="display:flex;gap:6px;flex-wrap:wrap">
+      <button onclick="sendToQuote()" class="btn-p" style="font-size:12px"><i class="ti ti-arrow-right"></i> Build quote</button>
+      <button onclick="sendToShipper()" style="font-size:12px"><i class="ti ti-send"></i> Shipper quote</button>
+      <button onclick="copyRate()" style="font-size:12px"><i class="ti ti-copy"></i> Copy</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ BUILD QUOTE ══ -->
+<div id="p-quote" class="page">
+  <div class="card">
+    <!-- Mode -->
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;flex-wrap:wrap;gap:7px">
+      <div class="sec" style="margin:0">Quote mode</div>
+      <div style="display:flex;gap:6px">
+        <button class="mode-btn on" id="mb-broker" onclick="setMode('broker')"><i class="ti ti-arrows-exchange"></i> Broker</button>
+        <button class="mode-btn" id="mb-own" onclick="setMode('own')"><i class="ti ti-truck"></i> Own truck</button>
+        <button class="mode-btn" id="mb-both" onclick="setMode('both')"><i class="ti ti-columns"></i> Compare</button>
+      </div>
+    </div>
+    <!-- Common fields -->
+    <div class="grid2">
+      <div><label class="lbl">Origin</label><input type="text" id="qb-orig" placeholder="City, State"></div>
+      <div><label class="lbl">Destination</label><input type="text" id="qb-dest" placeholder="City, State"></div>
+      <div><label class="lbl">Equipment</label>
+        <select id="qb-equip" onchange="onEqChange()">
+          <option value="dryvan">Dry van</option><option value="reefer">Reefer</option>
+          <option value="flatbed">Flatbed</option><option value="stepdeck">Step deck</option>
+          <option value="hotshot">Hot shot</option><option value="ltl">LTL</option>
+          <option value="tridem">Tridem / Heavy haul</option>
+        </select>
+      </div>
+      <div><label class="lbl">Miles (<a href="#" onclick="calcMiles();return false" style="color:var(--blue);font-weight:400;font-size:11px">calculate</a>)</label><input type="text" id="qb-miles" placeholder="e.g. 850" oninput="recalc()"></div>
+      <div><label class="lbl">Target margin (%)</label><input type="text" id="qb-margin" value="18" oninput="recalc()"></div>
+    </div>
+
+    <!-- BROKER FIELDS -->
+    <div id="qb-broker">
+      <div style="background:var(--bg2);border-radius:var(--r);padding:11px 13px;margin-bottom:9px">
+        <div style="font-size:11px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.04em;margin-bottom:9px">Your carrier costs</div>
+        <div class="grid2">
+          <div><label class="lbl">Carrier flat rate ($)</label><input type="text" id="qb-carrier" placeholder="What you pay carrier" oninput="recalc()"></div>
+          <div><label class="lbl">Fuel surcharge ($)</label><input type="text" id="qb-fsc" value="0" oninput="recalc()"></div>
+          <div><label class="lbl">Lumper / other ($)</label><input type="text" id="qb-lumper" value="0" oninput="recalc()"></div>
+          <div id="qb-permits-b-wrap" style="display:none"><label class="lbl">Permits ($)</label><input type="text" id="qb-permits-b" value="0" oninput="recalc()"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- OWN TRUCK FIELDS -->
+    <div id="qb-own" style="display:none">
+      <div style="background:var(--bg2);border-radius:var(--r);padding:11px 13px;margin-bottom:9px">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:9px;flex-wrap:wrap;gap:6px">
+          <div style="font-size:11px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.04em">My truck costs</div>
+          <button onclick="loadProfile()" style="font-size:11px;padding:4px 9px"><i class="ti ti-download"></i> Load profile</button>
+        </div>
+        <div class="grid2">
+          <div><label class="lbl">Fuel ($)</label><input type="text" id="qb-fuel" placeholder="e.g. 420" oninput="recalc()"></div>
+          <div><label class="lbl">Driver pay ($)</label><input type="text" id="qb-driver" placeholder="e.g. 350" oninput="recalc()"></div>
+          <div><label class="lbl">Insurance ($)</label><input type="text" id="qb-ins" placeholder="e.g. 80" oninput="recalc()"></div>
+          <div><label class="lbl">Maintenance ($)</label><input type="text" id="qb-maint" placeholder="e.g. 60" oninput="recalc()"></div>
+          <div><label class="lbl">Overhead ($)</label><input type="text" id="qb-overhead" placeholder="e.g. 50" oninput="recalc()"></div>
+          <div id="qb-reefer-wrap" style="display:none"><label class="lbl">Reefer fuel ($)</label><input type="text" id="qb-reefer" value="0" oninput="recalc()"></div>
+          <div id="qb-tarp-wrap" style="display:none"><label class="lbl">Tarp cost ($)</label><input type="text" id="qb-tarp" value="0" oninput="recalc()"></div>
+          <div id="qb-permits-o-wrap" style="display:none"><label class="lbl">Permits ($)</label><input type="text" id="qb-permits-o" value="0" oninput="recalc()"></div>
+          <div id="qb-pilots-wrap" style="display:none"><label class="lbl">Pilot cars ($)</label><input type="text" id="qb-pilots" value="0" oninput="recalc()"></div>
+        </div>
+        <button onclick="saveProfile()" style="font-size:11px;padding:4px 9px;margin-top:7px"><i class="ti ti-bookmark"></i> Save as profile</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ACCESSORIALS -->
+  <div class="card">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;flex-wrap:wrap;gap:7px">
+      <div>
+        <div style="font-weight:800;font-size:14px"><i class="ti ti-tools" style="color:var(--amber)"></i> Accessorials</div>
+        <div style="font-size:12px;color:var(--text2)">Crane, rigging, detention, tarping, permits...</div>
+      </div>
+      <button onclick="addAcc()" class="btn-a" style="font-size:12px"><i class="ti ti-plus"></i> Add</button>
+    </div>
+    <div id="acc-quick" style="display:none;margin-bottom:10px">
+      <div style="font-size:12px;font-weight:700;color:var(--amber);margin-bottom:7px">Does this load need any of these?</div>
+      <div style="display:flex;gap:5px;flex-wrap:wrap" id="acc-quick-btns"></div>
+    </div>
+    <div id="acc-list"><div style="font-size:13px;color:var(--text2);text-align:center;padding:8px 0">No accessorials added.</div></div>
+    <div id="acc-total" style="display:none;border-top:2px solid var(--border2);margin-top:9px;padding-top:9px;font-size:14px;font-weight:800">
+      <span>Total accessorials</span><span id="acc-total-val" style="color:var(--amber)">$0</span>
+    </div>
+  </div>
+
+  <!-- RESULTS -->
+  <div id="qb-results" style="display:none">
+    <!-- Broker result -->
+    <div id="qbr-broker" style="display:none" class="card">
+      <div class="sec">Broker breakdown</div>
+      <div class="mg">
+        <div class="met"><div class="ml">Your cost</div><div class="mv" style="color:var(--red)" id="qbr-b-cost">—</div></div>
+        <div class="met"><div class="ml">Quote shipper</div><div class="mv" style="color:var(--green)" id="qbr-b-quote">—</div></div>
+        <div class="met"><div class="ml">Profit</div><div class="mv" style="color:var(--blue)" id="qbr-b-profit">—</div></div>
+        <div class="met"><div class="ml">Margin</div><div class="mv" style="font-size:16px" id="qbr-b-margin">—</div></div>
+      </div>
+      <div id="qbr-b-break"></div>
+    </div>
+    <!-- Own truck result -->
+    <div id="qbr-own" style="display:none" class="card">
+      <div class="sec">Own truck breakdown</div>
+      <div class="mg">
+        <div class="met"><div class="ml">Total cost</div><div class="mv" style="color:var(--red)" id="qbr-o-cost">—</div></div>
+        <div class="met"><div class="ml">Floor rate</div><div class="mv" style="color:var(--amber)" id="qbr-o-floor">—</div></div>
+        <div class="met"><div class="ml">Quote shipper</div><div class="mv" style="color:var(--green)" id="qbr-o-quote">—</div></div>
+        <div class="met"><div class="ml">Profit</div><div class="mv" style="color:var(--blue)" id="qbr-o-profit">—</div></div>
+        <div class="met"><div class="ml">Cost/mile</div><div class="mv" style="font-size:15px" id="qbr-o-cpm">—</div></div>
+      </div>
+      <div id="qbr-o-break"></div>
+    </div>
+    <!-- Compare -->
+    <div id="qbr-both" style="display:none" class="card">
+      <div class="sec">Which is more profitable?</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:10px">
+        <div style="border:1px solid var(--border);border-radius:var(--r);padding:11px">
+          <div style="font-weight:700;font-size:12px;color:var(--blue);margin-bottom:8px"><i class="ti ti-arrows-exchange"></i> Brokering</div>
+          <div style="font-size:11px;color:var(--text2);margin-bottom:3px">Cost</div><div style="font-weight:800;font-size:15px" id="cmp-b-cost">—</div>
+          <div style="font-size:11px;color:var(--text2);margin-top:7px;margin-bottom:3px">Quote shipper</div><div style="font-weight:800;font-size:15px;color:var(--green)" id="cmp-b-quote">—</div>
+          <div style="font-size:11px;color:var(--text2);margin-top:7px;margin-bottom:3px">Profit</div><div style="font-weight:900;font-size:18px;color:var(--blue)" id="cmp-b-profit">—</div>
+        </div>
+        <div style="border:1px solid var(--border);border-radius:var(--r);padding:11px">
+          <div style="font-weight:700;font-size:12px;color:var(--green);margin-bottom:8px"><i class="ti ti-truck"></i> Own truck</div>
+          <div style="font-size:11px;color:var(--text2);margin-bottom:3px">Cost</div><div style="font-weight:800;font-size:15px" id="cmp-o-cost">—</div>
+          <div style="font-size:11px;color:var(--text2);margin-top:7px;margin-bottom:3px">Quote shipper</div><div style="font-weight:800;font-size:15px;color:var(--green)" id="cmp-o-quote">—</div>
+          <div style="font-size:11px;color:var(--text2);margin-top:7px;margin-bottom:3px">Profit</div><div style="font-weight:900;font-size:18px;color:var(--blue)" id="cmp-o-profit">—</div>
+        </div>
+      </div>
+      <div id="cmp-winner"></div>
+    </div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px">
+      <button onclick="sendToShipper()" class="btn-p" style="font-size:12px"><i class="ti ti-send"></i> Create shipper quote</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SHIPPER QUOTE ══ -->
+<div id="p-shipper" class="page">
+  <div class="card">
+    <div class="sec">Quote details</div>
+    <div class="grid2">
+      <div><label class="lbl">Shipper / company</label><input type="text" id="sq-shipper" placeholder="ABC Manufacturing"></div>
+      <div><label class="lbl">Contact name</label><input type="text" id="sq-contact" placeholder="John Smith"></div>
+      <div><label class="lbl">Origin</label><input type="text" id="sq-orig" placeholder="City, State"></div>
+      <div><label class="lbl">Destination</label><input type="text" id="sq-dest" placeholder="City, State"></div>
+      <div><label class="lbl">Equipment</label>
+        <select id="sq-equip">
+          <option>Dry van (53ft)</option><option>Reefer / temp control</option>
+          <option>Flatbed</option><option>Step deck</option><option>Hot shot</option>
+          <option>LTL / Partial</option><option>Tridem / Heavy haul</option>
+        </select>
+      </div>
+      <div><label class="lbl">Commodity</label><input type="text" id="sq-commodity" placeholder="e.g. Steel coils"></div>
+      <div><label class="lbl">Weight (lbs)</label><input type="text" id="sq-weight" placeholder="e.g. 42,000"></div>
+      <div><label class="lbl">Pickup date</label><input type="text" id="sq-pickup" placeholder="MM/DD/YYYY"></div>
+      <div><label class="lbl">Delivery date</label><input type="text" id="sq-delivery" placeholder="MM/DD/YYYY"></div>
+      <div><label class="lbl">Your rate — all in ($)</label><input type="text" id="sq-rate" placeholder="e.g. 3200"></div>
+      <div><label class="lbl">Quote valid</label><input type="text" id="sq-valid" value="48 hours"></div>
+      <div><label class="lbl">Special requirements</label><input type="text" id="sq-special" placeholder="e.g. Temp 34-38°F"></div>
+    </div>
+    <div style="margin-bottom:4px"><label class="lbl">Notes</label><textarea id="sq-notes" style="height:55px;resize:vertical" placeholder="Additional terms or notes..."></textarea></div>
+    <!-- Acc line items on quote -->
+    <div id="sq-acc-section" style="display:none;margin-top:8px;padding-top:8px;border-top:1px solid var(--border)">
+      <div style="font-size:12px;font-weight:700;color:var(--text2);margin-bottom:6px">Accessorial line items on this quote</div>
+      <div id="sq-acc-list"></div>
+    </div>
+  </div>
+  <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px">
+    <button onclick="genSQ()" class="btn-p" style="font-size:12px"><i class="ti ti-eye"></i> Preview</button>
+    <button onclick="printSQ()" style="font-size:12px"><i class="ti ti-printer"></i> Print / PDF</button>
+    <button onclick="copySQ()" style="font-size:12px"><i class="ti ti-copy"></i> Copy to email</button>
+  </div>
+  <div id="sq-preview" style="display:none"></div>
+</div>
+
+<!-- ══ COST PROFILES ══ -->
+<div id="p-profiles" class="page">
+  <div style="font-size:13px;color:var(--text2);margin-bottom:12px">Save your real costs per equipment type. They pre-fill automatically when you build a quote.</div>
+  <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:14px" id="prof-tabs">
+    <button onclick="showProf('dryvan',this)" class="mode-btn on" style="font-size:12px">Dry van</button>
+    <button onclick="showProf('reefer',this)" class="mode-btn" style="font-size:12px">Reefer</button>
+    <button onclick="showProf('flatbed',this)" class="mode-btn" style="font-size:12px">Flatbed</button>
+    <button onclick="showProf('stepdeck',this)" class="mode-btn" style="font-size:12px">Step deck</button>
+    <button onclick="showProf('hotshot',this)" class="mode-btn" style="font-size:12px">Hot shot</button>
+    <button onclick="showProf('ltl',this)" class="mode-btn" style="font-size:12px">LTL</button>
+    <button onclick="showProf('tridem',this)" class="mode-btn" style="font-size:12px">Tridem</button>
+  </div>
+  <div class="card">
+    <div style="font-size:14px;font-weight:800;margin-bottom:12px" id="prof-title">Dry van — cost profile</div>
+    <div class="grid2">
+      <div><label class="lbl">Avg fuel per load ($)</label><input type="text" id="pf-fuel" placeholder="e.g. 420" oninput="previewProf()"></div>
+      <div><label class="lbl">Driver pay per load ($)</label><input type="text" id="pf-driver" placeholder="e.g. 350" oninput="previewProf()"></div>
+      <div><label class="lbl">Insurance per load ($)</label><input type="text" id="pf-ins" placeholder="e.g. 80" oninput="previewProf()"></div>
+      <div><label class="lbl">Maintenance ($)</label><input type="text" id="pf-maint" placeholder="e.g. 60" oninput="previewProf()"></div>
+      <div><label class="lbl">Overhead ($)</label><input type="text" id="pf-overhead" placeholder="e.g. 50" oninput="previewProf()"></div>
+      <div id="pf-reefer-row" style="display:none"><label class="lbl">Reefer fuel ($)</label><input type="text" id="pf-reefer" placeholder="e.g. 80" oninput="previewProf()"></div>
+      <div id="pf-tarp-row" style="display:none"><label class="lbl">Avg tarp cost ($)</label><input type="text" id="pf-tarp" placeholder="e.g. 175" oninput="previewProf()"></div>
+      <div id="pf-permits-row" style="display:none"><label class="lbl">Avg permit cost ($)</label><input type="text" id="pf-permits" placeholder="e.g. 200" oninput="previewProf()"></div>
+      <div id="pf-pilots-row" style="display:none"><label class="lbl">Avg pilot cars ($)</label><input type="text" id="pf-pilots" placeholder="e.g. 400" oninput="previewProf()"></div>
+    </div>
+    <div id="pf-preview" style="display:none;background:var(--bg2);border-radius:var(--r);padding:10px 12px;margin-bottom:10px">
+      <div style="font-size:11px;font-weight:700;color:var(--text2);text-transform:uppercase;margin-bottom:7px">Cost summary</div>
+      <div id="pf-preview-content"></div>
+    </div>
+    <div style="display:flex;gap:7px;align-items:center">
+      <button onclick="saveProf()" class="btn-p" style="font-size:12px"><i class="ti ti-check"></i> Save profile</button>
+      <div id="pf-saved" style="font-size:12px;color:var(--green);display:none"><i class="ti ti-check"></i> Saved</div>
+    </div>
+    <div style="font-size:11px;color:var(--text2);margin-top:9px">💡 Fill in your real average costs. They auto-load when you build a quote for this equipment type.</div>
+  </div>
+</div>
+
+<!-- ══ MY LANES ══ -->
+<div id="p-lanes" class="page">
+  <div id="lanes-content"><div class="empty"><i class="ti ti-map-route"></i><p>No loads logged yet. Log loads in the Vetting tool to see your lane analytics here.</p></div></div>
+</div>
+
+
+<!-- ══ FSC & CURRENCY ══ -->
+<div id="p-tools" class="page">
+
+  <!-- FUEL SURCHARGE CALCULATOR -->
+  <div class="card">
+    <div style="font-size:16px;font-weight:800;margin-bottom:3px"><i class="ti ti-gas-station" style="color:var(--amber)"></i> Fuel Surcharge Calculator</div>
+    <div style="font-size:12px;color:var(--text2);margin-bottom:14px">Based on DOE weekly diesel index. Updated automatically when you open this tab.</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:9px;margin-bottom:12px">
+      <div>
+        <label class="lbl">Current diesel price ($/gal)</label>
+        <div style="display:flex;gap:6px;align-items:center">
+          <input type="text" id="fsc-diesel" placeholder="e.g. 3.85" oninput="calcFSC()" style="flex:1">
+          <button onclick="fetchDiesel()" style="font-size:11px;padding:5px 9px;flex-shrink:0"><i class="ti ti-refresh"></i> Live</button>
+        </div>
+        <div style="font-size:11px;color:var(--text2);margin-top:3px" id="fsc-diesel-note">Enter current DOE national avg diesel price</div>
+      </div>
+      <div><label class="lbl">Base price (no surcharge below)</label><input type="text" id="fsc-base" value="2.50" oninput="calcFSC()" placeholder="e.g. 2.50"></div>
+      <div><label class="lbl">Miles on load</label><input type="text" id="fsc-miles" placeholder="e.g. 850" oninput="calcFSC()"></div>
+      <div><label class="lbl">MPG (your truck)</label><input type="text" id="fsc-mpg" value="6.5" oninput="calcFSC()"></div>
+    </div>
+    <div id="fsc-result" style="display:none">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:7px;margin-bottom:10px">
+        <div class="met"><div class="ml">FSC %</div><div class="mv" style="color:var(--amber)" id="fsc-pct">—</div></div>
+        <div class="met"><div class="ml">FSC/mile</div><div class="mv" style="font-size:16px" id="fsc-pm">—</div></div>
+        <div class="met"><div class="ml">Total FSC</div><div class="mv" style="color:var(--amber)" id="fsc-total">—</div></div>
+        <div class="met"><div class="ml">Fuel cost load</div><div class="mv" style="font-size:15px;color:var(--red)" id="fsc-fuel-cost">—</div></div>
+      </div>
+      <div id="fsc-breakdown" style="font-size:12px;color:var(--text2)"></div>
+    </div>
+    <div style="font-size:11px;color:var(--text2);margin-top:10px;padding-top:9px;border-top:1px solid var(--border)">
+      💡 Industry standard FSC formula: (Current price − Base price) ÷ MPG = FSC per mile<br>
+      DOE national avg diesel updated every Monday. Check: <a href="https://www.eia.gov/petroleum/gasdiesel/" target="_blank" style="color:var(--blue)">eia.gov/petroleum/gasdiesel</a>
+    </div>
+  </div>
+
+  <!-- CURRENCY CONVERTER -->
+  <div class="card">
+    <div style="font-size:16px;font-weight:800;margin-bottom:3px"><i class="ti ti-currency-dollar" style="color:var(--blue)"></i> CAD / USD Converter</div>
+    <div style="font-size:12px;color:var(--text2);margin-bottom:14px">Live rate fetched automatically. Shows both sides always.</div>
+
+    <div style="display:flex;gap:8px;align-items:center;margin-bottom:12px;flex-wrap:wrap">
+      <div style="flex:1;min-width:120px">
+        <label class="lbl">Amount</label>
+        <input type="text" id="fx-amount" placeholder="e.g. 5500" oninput="calcFX()">
+      </div>
+      <div style="display:flex;gap:6px;align-items:flex-end;flex-shrink:0">
+        <button id="fx-cad-btn" onclick="setFXBase('CAD')" class="mode-btn on" style="font-size:13px;font-weight:800">CAD</button>
+        <button onclick="flipFX()" style="font-size:16px;padding:5px 9px">⇄</button>
+        <button id="fx-usd-btn" onclick="setFXBase('USD')" class="mode-btn" style="font-size:13px;font-weight:800">USD</button>
+      </div>
+      <button onclick="fetchFXRate()" style="font-size:11px;padding:5px 9px;flex-shrink:0"><i class="ti ti-refresh"></i> Live rate</button>
+    </div>
+
+    <div id="fx-rate-display" style="font-size:12px;color:var(--text2);margin-bottom:10px;padding:6px 10px;background:var(--bg2);border-radius:var(--r)">
+      Rate: loading...
+    </div>
+
+    <div id="fx-result" style="display:none">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px">
+        <div style="background:var(--red-bg);border:1px solid var(--red-b);border-radius:var(--r2);padding:14px;text-align:center">
+          <div style="font-size:11px;font-weight:700;color:var(--red);text-transform:uppercase;margin-bottom:4px" id="fx-from-label">CAD</div>
+          <div style="font-size:28px;font-weight:900;color:var(--red)" id="fx-from-val">—</div>
+        </div>
+        <div style="background:var(--blue-bg);border:1px solid var(--blue-b);border-radius:var(--r2);padding:14px;text-align:center">
+          <div style="font-size:11px;font-weight:700;color:var(--blue);text-transform:uppercase;margin-bottom:4px" id="fx-to-label">USD</div>
+          <div style="font-size:28px;font-weight:900;color:var(--blue)" id="fx-to-val">—</div>
+        </div>
+      </div>
+      <div id="fx-margin-info" style="font-size:12px;color:var(--text2)"></div>
+    </div>
+
+    <!-- Quick reference table -->
+    <div id="fx-table" style="display:none;margin-top:10px">
+      <div style="font-size:11px;font-weight:700;color:var(--text2);text-transform:uppercase;margin-bottom:7px">Quick reference</div>
+      <div id="fx-table-content"></div>
+    </div>
+  </div>
+
+  <!-- RATE IN BOTH CURRENCIES -->
+  <div class="card">
+    <div style="font-size:14px;font-weight:800;margin-bottom:10px">Quote in both currencies</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:9px;margin-bottom:12px">
+      <div>
+        <label class="lbl">Your quote rate ($)</label>
+        <input type="text" id="dual-rate" placeholder="e.g. 5500" oninput="calcDual()">
+      </div>
+      <div>
+        <label class="lbl">Currency</label>
+        <select id="dual-cur" onchange="calcDual()">
+          <option value="CAD">CAD — Canadian Dollar</option>
+          <option value="USD">USD — US Dollar</option>
+        </select>
+      </div>
+      <div>
+        <label class="lbl">Your cost ($)</label>
+        <input type="text" id="dual-cost" placeholder="e.g. 4200" oninput="calcDual()">
+      </div>
+    </div>
+    <div id="dual-result" style="display:none"></div>
+  </div>
+
+</div>
+
+</div><!-- end .main -->
+
+<script>
+// ── STORAGE — shared with vetting.html, bulletproof Chrome ──
+const P='cvt_';
+function mS(k,v){const val=JSON.stringify(v);try{localStorage.setItem(P+k,val)}catch(e){}try{sessionStorage.setItem(P+k,val)}catch(e){}}
+function mG(k){try{const v=localStorage.getItem(P+k);if(v)return JSON.parse(v)}catch(e){}try{const v=sessionStorage.getItem(P+k);if(v)return JSON.parse(v)}catch(e){}return null}
+function mK(pre){const r=new Set();const check=st=>{try{for(let i=0;i<st.length;i++){const k=st.key(i);if(k&&k.startsWith(P+pre))r.add(k.slice(P.length))}}catch(e){}};check(localStorage);check(sessionStorage);return[...r]}
+
+// ── STATE ──
+let qMode='broker',curProf='dryvan',accItems=[],accCtr=0,lastRC=null,lastQuote=null;
+
+// ── RATE BENCHMARKS (2025) ──
+// ── RATE BENCHMARKS — Updated June 2026 ──
+// Sources: DAT Trendlines (May 2026), Scale Funding (May 19 2026),
+//          C.H. Robinson Q2 2026 forecast, FreightWaves SONAR
+// Flatbed spot surged +12% in April, +8.5% in March — infrastructure demand
+// Dry van spot: $2.68/mi (DAT April), Flatbed: $3.60/mi (Scale May 19)
+// Reefer: $3.26/mi (Scale May 19) — produce season pushing rates higher
+const EQ={
+  dryvan:  {low:2.30, mid:2.68, high:3.10, label:'Dry van (53ft)',         maxlbs:48000},
+  reefer:  {low:2.85, mid:3.26, high:3.75, label:'Reefer / temp control',  maxlbs:44000},
+  flatbed: {low:3.00, mid:3.60, high:4.25, label:'Flatbed',                maxlbs:48000},
+  stepdeck:{low:3.25, mid:3.85, high:4.60, label:'Step deck',              maxlbs:48000},
+  hotshot: {low:2.10, mid:2.65, high:3.20, label:'Hot shot',               maxlbs:16500},
+  ltl:     {low:0,    mid:0,    high:0,    label:'LTL / Partial',          maxlbs:15000},
+  tridem:  {low:4.25, mid:5.10, high:6.50, label:'Tridem / Heavy haul',    maxlbs:120000},
+};
+
+// ── TD HISTORICAL RATES (from your Drive data) ──
+const TD=[
+  {orig:['bales','columbus','wb'],dest:['market','tx','texas','georgetown'],loads:12,carrier:6000,bill:5500,cur:'USD',margin:20,note:'WB → Texas — Pioneer, Stingray, CJ Linehaul'},
+  {orig:['bales','columbus','wb'],dest:['co rd','county road','cr mh'],loads:10,carrier:6000,bill:5500,cur:'USD',margin:19,note:'WB → Ohio job sites'},
+  {orig:['york','toronto','ontario'],dest:['market','mh22','ohio','oh'],loads:6,carrier:5800,bill:5500,cur:'USD',margin:17,note:'Liebherr/CK1100 — York ON → Ohio'},
+  {orig:['grove city','advanced'],dest:['rinker','gp','florida'],loads:8,carrier:3400,bill:3950,cur:'USD',margin:14,note:'Tailskins — Greentree, always $550 margin'},
+  {orig:['bales','wb'],dest:['chula vista','california'],loads:4,carrier:8800,bill:7650,cur:'USD',margin:17,note:'Platforms/shutters — Marshals'},
+  {orig:['santa clarita','ca'],dest:['barlow','calgary','ab'],loads:4,carrier:5750,bill:6245,cur:'CAD',margin:14,note:'Push block, jacking frame — Canada returns'},
+  {orig:['decast','utopia','ontario'],dest:['barlow','calgary','bearspaw'],loads:12,carrier:3000,bill:4095,cur:'CAD',margin:27,note:'Concrete pipe — Star carrier, best margin lane'},
+  {orig:['precon','coalhurst','langley'],dest:['barlow','calgary','bearspaw'],loads:8,carrier:1100,bill:1400,cur:'CAD',margin:21,note:'Local pipe — Star carrier'},
+  {orig:['surrey','langley','bc'],dest:['langley','surrey','north van'],loads:8,carrier:700,bill:850,cur:'CAD',margin:17,note:'Local WB moves — Atomic, Northside, Roadways'},
+  {orig:['surrey','langley'],dest:['barlow','calgary'],loads:6,carrier:3400,bill:4000,cur:'CAD',margin:16,note:'BC → Calgary crane components'},
+  {orig:['columbus','wb'],dest:['co rd','county','texas','tx'],loads:5,carrier:5800,bill:5200,cur:'USD',margin:19,note:'Shutters, generators'},
+  {orig:['lethbridge'],dest:['sutherlin','oregon','or'],loads:3,carrier:3600,bill:4130,cur:'CAD',margin:13,note:'Southland Trailers — aluminum utility'},
+  {orig:['lethbridge'],dest:['williams lake','bc'],loads:2,carrier:3000,bill:3500,cur:'CAD',margin:14,note:'Southland utility trailers'},
+  {orig:['oakville','on'],dest:['surrey','bc'],loads:2,carrier:3100,bill:3670,cur:'CAD',margin:15,note:'IEM gearboxes — tarped flatbed'},
+  {orig:['chehalis','wa'],dest:['logan lake','bc'],loads:2,carrier:3200,bill:3800,cur:'USD',margin:14,note:'Paradigm Drilling rigs'},
+];
+
+function getTD(orig,dest){
+  const o=orig.toLowerCase(),d=dest.toLowerCase();
+  return TD.find(l=>l.orig.some(k=>o.includes(k))&&l.dest.some(k=>d.includes(k)))||null;
+}
+
+// ── FEDERAL LEGAL LIMITS ──
+const LEGAL={width:8.5,height:13.5,length:53,gvw:80000,sax:20000,tax:34000};
+
+// ── ACCESSORIAL TYPES ──
+const ACCT=[
+  {id:'crane_mobile',label:'Mobile crane',unit:'hr',default:850,icon:'🏗️'},
+  {id:'crane_facility',label:'Facility crane',unit:'hr',default:0,icon:'🏭'},
+  {id:'rigger',label:'Certified rigger',unit:'hr',default:125,icon:'👷'},
+  {id:'rigging',label:'Rigging gear',unit:'job',default:350,icon:'⛓️'},
+  {id:'winch',label:'Winch truck',unit:'hr',default:275,icon:'🔧'},
+  {id:'blocking',label:'Blocking & bracing',unit:'job',default:200,icon:'🪵'},
+  {id:'tarping',label:'Tarping',unit:'job',default:175,icon:'🔲'},
+  {id:'detention',label:'Detention',unit:'hr',default:75,icon:'⏱️'},
+  {id:'chains',label:'Extra chains',unit:'set',default:50,icon:'⛓️'},
+  {id:'escort',label:'Escort flags/signs',unit:'job',default:125,icon:'🚩'},
+  {id:'permits',label:'Permit service',unit:'job',default:95,icon:'📄'},
+  {id:'scale',label:'Scale tickets',unit:'each',default:15,icon:'⚖️'},
+  {id:'fsc',label:'Fuel surcharge',unit:'job',default:0,icon:'⛽'},
+  {id:'other',label:'Other',unit:'job',default:0,icon:'➕'},
+];
+
+// ── FORMAT ──
+const fmt=n=>n>0?'$'+Math.round(n).toLocaleString():'—';
+const fmtpm=(n,mi)=>mi>0&&n>0?'$'+(n/mi).toFixed(2)+'/mi':'—';
+const fr=(l,v)=>`<div class="fr"><span class="fl">${l}</span><span class="fv">${v}</span></div>`;
+const $=id=>document.getElementById(id);
+
+// ── NAVIGATION ──
+function gp(name,el){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.nb').forEach(b=>b.classList.remove('on'));
+  $('p-'+name).classList.add('on');
+  if(el)el.classList.add('on');
+  if(name==='lanes')buildLanes();
+  if(name==='profiles')showProf(curProf,document.querySelector('#prof-tabs button'));
+  if(name==='tools'&&!fxRate)fetchFXRate();
+}
+
+// ── RATE CHECKER ──
+function updateRCFields(){
+  const eq=$('rc-equip').value;
+  $('rc-temp-f').style.display=eq==='reefer'?'block':'none';
+  $('rc-class-f').style.display=eq==='ltl'?'block':'none';
+  $('rc-od-section').style.display=['flatbed','stepdeck','tridem'].includes(eq)?'block':'none';
+}
+
+function checkOD(){
+  const len=parseFloat($('rc-len').value)||0;
+  const wid=parseFloat($('rc-wid').value)||0;
+  const hgt=parseFloat($('rc-hgt').value)||0;
+  const gvw=parseFloat(($('rc-gvw').value||'').replace(/[^0-9.]/g,''))||0;
+  const sax=parseFloat(($('rc-sax').value||'').replace(/[^0-9.]/g,''))||0;
+  const tax=parseFloat(($('rc-tax').value||'').replace(/[^0-9.]/g,''))||0;
+  if(!wid&&!hgt&&!len&&!gvw){$('od-result').innerHTML='';return}
+  const flags=[],warns=[];
+  let needOS=false,needOW=false;
+  if(wid>LEGAL.width){needOS=true;flags.push(`📏 Width ${wid}ft — OVERSIZE (max ${LEGAL.width}ft)`)}
+  if(hgt>LEGAL.height){needOS=true;flags.push(`📐 Height ${hgt}ft — OVERSIZE (max ${LEGAL.height}ft)`)}
+  if(len>LEGAL.length){needOS=true;flags.push(`📏 Length ${len}ft — OVERSIZE (max ${LEGAL.length}ft)`)}
+  if(gvw>LEGAL.gvw){needOW=true;flags.push(`⚖️ GVW ${gvw.toLocaleString()}lbs — OVERWEIGHT (max ${LEGAL.gvw.toLocaleString()}lbs)`)}
+  if(sax>LEGAL.sax){needOW=true;flags.push(`⚖️ Single axle ${sax.toLocaleString()}lbs — OVERWEIGHT (max ${LEGAL.sax.toLocaleString()}lbs)`)}
+  if(tax>LEGAL.tax){needOW=true;flags.push(`⚖️ Tandem axle ${tax.toLocaleString()}lbs — OVERWEIGHT (max ${LEGAL.tax.toLocaleString()}lbs)`)}
+  let pilot='';
+  if(wid>=16)pilot='🚨 Superload — front + rear pilot cars, possible police escort';
+  else if(wid>=14)pilot='🚗 Rear pilot car required most states, front in some';
+  else if(wid>=12)pilot='🚗 Rear pilot car required in most states';
+  else if(wid>=10)pilot='🚗 Pilot car required in CA and some states';
+  window._odData={needOS,needOW,wid,hgt,len,gvw,sax,tax,pilot};
+  if(!flags.length&&!needOS&&!needOW){
+    $('od-result').innerHTML=`<div style="font-size:12px;color:var(--green);font-weight:700">✓ Load is within legal limits — no permits required</div>`;return}
+  $('od-result').innerHTML=`
+    ${flags.map(f=>`<div style="font-size:12px;font-weight:700;color:var(--red);margin-bottom:4px">${f}</div>`).join('')}
+    ${pilot?`<div style="font-size:12px;color:var(--amber);font-weight:700;margin-top:4px">${pilot}</div>`:''}
+    ${needOS||needOW?`<div style="margin-top:7px;display:flex;gap:5px;flex-wrap:wrap">
+      ${needOS?'<span style="font-size:11px;padding:2px 8px;border-radius:20px;background:var(--red-bg);color:var(--red);font-weight:700">Oversize permit needed</span>':''}
+      ${needOW?'<span style="font-size:11px;padding:2px 8px;border-radius:20px;background:var(--amber-bg);color:var(--amber);font-weight:700">Overweight permit needed</span>':''}
+    </div>`:''}`;
+}
+
+async function geocode(place){
+  const r=await fetch(`https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(place.trim())}&format=json&limit=1`,{headers:{'User-Agent':'TopDeckQuoting/1.0'}});
+  const d=await r.json();
+  if(!d.length)throw new Error(`City not found: "${place}". Use "City, State" format.`);
+  return{lat:parseFloat(d[0].lat),lon:parseFloat(d[0].lon),name:d[0].display_name.split(',').slice(0,2).join(',').trim()};
+}
+
+async function getRoute(o,d){
+  const r=await fetch(`http://router.project-osrm.org/route/v1/driving/${o.lon},${o.lat};${d.lon},${d.lat}?overview=false`);
+  const j=await r.json();
+  if(!j.routes||!j.routes.length)throw new Error('Cannot calculate route. Try different city names.');
+  return{miles:Math.round(j.routes[0].distance/1609.34),hours:j.routes[0].duration/3600};
+}
+
+function ltlRate(cls,miles,lbs){
+  const m={50:.9,55:1,60:1.1,65:1.2,70:1.35,77.5:1.5,85:1.65,92.5:1.8,100:2,110:2.2,125:2.5,150:3,175:3.5,200:4};
+  const mult=m[cls]||1.5;const cwt=(lbs||500)/100;const base=8.5+(miles*0.012);
+  return Math.round(cwt*base*mult);
+}
+
+async function runRC(){
+  const orig=$('rc-orig').value.trim();const dest=$('rc-dest').value.trim();
+  const equip=$('rc-equip').value;
+  const weight=parseInt(($('rc-weight').value||'').replace(/[^0-9]/g,''))||0;
+  const cquote=parseFloat(($('rc-cquote').value||'').replace(/[^0-9.]/g,''))||0;
+  const cls=parseFloat($('rc-class')?.value||70);
+  if(!orig||!dest){showRCErr('Enter both origin and destination.');return}
+  $('rc-results').style.display='none';$('rc-err').style.display='none';$('rc-loading').style.display='block';
+  try{
+    const[oC,dC]=await Promise.all([geocode(orig),geocode(dest)]);
+    const route=await getRoute(oC,dC);
+    const miles=route.miles,hours=route.hours,transit=Math.ceil(hours/11);
+    const eq=EQ[equip]||EQ.dryvan;
+    let low,mid,high,notes=[];
+    if(equip==='ltl'){const w=weight||500;mid=ltlRate(cls,miles,w);low=Math.round(mid*.82);high=Math.round(mid*1.25);notes.push(`Class ${cls} · ${w.toLocaleString()} lbs`)}
+    else{
+      let add=0;
+      if(equip==='reefer')add+=Math.round(miles*0.08);
+      if(equip==='tridem')add+=800;
+      const od=window._odData;
+      if(od){if(od.needOS||od.needOW)add+=350;if(od.wid>=14)add+=700}
+      low=Math.round(miles*eq.low)+add;mid=Math.round(miles*eq.mid)+add;high=Math.round(miles*eq.high)+add;
+    }
+    if(weight>0&&eq.maxlbs>0&&weight>eq.maxlbs)notes.push(`⚠️ Weight ${weight.toLocaleString()}lbs exceeds typical max ${eq.maxlbs.toLocaleString()}lbs`);
+    $('rc-loading').style.display='none';
+    $('rc-o-lbl').textContent=oC.name;$('rc-d-lbl').textContent=dC.name;
+    $('rc-mi-lbl').textContent=miles.toLocaleString()+' mi';
+    $('rc-time').textContent=hours>=24?Math.floor(hours/24)+'d '+Math.round(hours%24)+'h':Math.round(hours)+'h';
+    $('rc-transit').textContent=transit+' day'+(transit!==1?'s':'');
+    $('rc-eq-lbl').textContent=eq.label;
+    $('rc-wt-lbl').textContent=weight?weight.toLocaleString()+' lbs':'—';
+    $('rc-low').textContent='$'+low.toLocaleString();$('rc-mid').textContent='$'+mid.toLocaleString();$('rc-high').textContent='$'+high.toLocaleString();
+    $('rc-low-pm').textContent=equip==='ltl'?'by class':'$'+(low/miles).toFixed(2)+'/mi';
+    $('rc-mid-pm').textContent=equip==='ltl'?'by class':'$'+(mid/miles).toFixed(2)+'/mi';
+    $('rc-high-pm').textContent=equip==='ltl'?'by class':'$'+(high/miles).toFixed(2)+'/mi';
+    $('rc-notes').innerHTML=notes.map(n=>`<div style="margin-bottom:2px">• ${n}</div>`).join('')||'Based on June 2026 spot market rates (DAT Trendlines + Scale Funding May 2026).';
+    // Carrier quote verdict
+    if(cquote>0){
+      const pct=((cquote-mid)/mid*100);const rpm=cquote/miles;
+      let vc='vrd-pass',vi='✅',vt,vs;
+      if(cquote<low){vc='vrd-warn';vi='⚠️';vt=`$${cquote.toLocaleString()} — Below market (${Math.abs(pct).toFixed(0)}% under)`;vs=`$${rpm.toFixed(2)}/mi — Unusually low. Verify legitimacy.`}
+      else if(cquote<=mid){vc='vrd-pass';vi='✅';vt=`$${cquote.toLocaleString()} — Good rate (${Math.abs(pct).toFixed(0)}% below market)`;vs=`$${rpm.toFixed(2)}/mi — Fair rate.`}
+      else if(cquote<=high){vc='vrd-pass';vi='✅';vt=`$${cquote.toLocaleString()} — Within market range`;vs=`$${rpm.toFixed(2)}/mi — Normal range.`}
+      else{vc='vrd-warn';vi='💸';vt=`$${cquote.toLocaleString()} — Above market (${pct.toFixed(0)}% over)`;vs=`$${rpm.toFixed(2)}/mi — Push back or find another carrier.`}
+      $('rc-verdict').innerHTML=`<div class="vrd ${vc}"><div style="font-size:22px;flex-shrink:0">${vi}</div><div><div style="font-size:14px;font-weight:800">${vt}</div><div style="font-size:12px;opacity:.85">${vs}</div></div></div>`;
+      $('rc-verdict').style.display='block';
+    }else $('rc-verdict').style.display='none';
+    // TD historical
+    const tdMatch=getTD(oC.name,dC.name);
+    if(tdMatch){
+      const vsM=mid>0?((tdMatch.bill-mid)/mid*100):0;
+      $('rc-td-content').innerHTML=`
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:8px">
+          <div><div style="font-size:10px;color:var(--purple);font-weight:700">Your avg carrier</div><div style="font-size:18px;font-weight:900">$${tdMatch.carrier.toLocaleString()} ${tdMatch.cur}</div></div>
+          <div><div style="font-size:10px;color:var(--purple);font-weight:700">Your avg bill rate</div><div style="font-size:18px;font-weight:900">$${tdMatch.bill.toLocaleString()} ${tdMatch.cur}</div></div>
+          <div><div style="font-size:10px;color:var(--purple);font-weight:700">Avg margin</div><div style="font-size:18px;font-weight:900;color:var(--green)">${tdMatch.margin}%</div></div>
+          <div><div style="font-size:10px;color:var(--purple);font-weight:700">TD loads</div><div style="font-size:18px;font-weight:900">${tdMatch.loads}+</div></div>
+        </div>
+        <div style="font-size:12px;color:var(--text2);margin-bottom:5px">${tdMatch.note}</div>
+        ${Math.abs(vsM)>5?`<div style="font-size:12px;padding:5px 9px;border-radius:var(--r);background:${Math.abs(vsM)<20?'var(--green-bg)':'var(--amber-bg)'};color:${Math.abs(vsM)<20?'var(--green)':'var(--amber)'}">Your historical bill rate is ${vsM>0?'+':''}${vsM.toFixed(0)}% vs today's market midpoint</div>`:''}`;
+      $('rc-td-hist').style.display='block';
+    }else $('rc-td-hist').style.display='none';
+    // OD permit estimate
+    const od=window._odData;
+    if(od&&(od.needOS||od.needOW)){
+      const oState=(orig.split(',').pop()||'').trim().toUpperCase().slice(0,2);
+      const dState=(dest.split(',').pop()||'').trim().toUpperCase().slice(0,2);
+      od.hours=hours;
+      const perm=estimatePermits(oState,dState,od,hours);
+      if(perm.grandTotal>0){
+        $('rc-permits').innerHTML=`<div class="card" style="border-color:var(--amber-b)">
+          <div class="sec"><i class="ti ti-license" style="color:var(--amber)"></i> Estimated permit costs — ${oState}→${dState} route (${perm.states.join('→')})</div>
+          <div class="mg" style="margin-bottom:10px">
+            ${od.needOS?`<div class="met"><div class="ml">OS permits</div><div class="mv" style="color:var(--amber)">$${perm.osTotal.toLocaleString()}</div></div>`:''}
+            ${od.needOW?`<div class="met"><div class="ml">OW permits</div><div class="mv" style="color:var(--red)">$${perm.owTotal.toLocaleString()}</div></div>`:''}
+            ${perm.pilotTotal>0?`<div class="met"><div class="ml">Pilot cars</div><div class="mv" style="color:var(--purple)">$${perm.pilotTotal.toLocaleString()}</div></div>`:''}
+            <div class="met" style="background:var(--amber-bg)"><div class="ml">Total est.</div><div class="mv" style="color:var(--amber)">$${perm.grandTotal.toLocaleString()}</div></div>
+          </div>
+          <div style="font-size:12px;margin-bottom:7px">
+            <strong>Per-state OS/OW breakdown:</strong>
+            ${perm.states.map(st=>{const p=STATE_PERMITS[st];if(!p)return'';return`<span style="font-size:11px;display:inline-block;margin:2px 4px 2px 0;padding:2px 8px;background:var(--bg2);border-radius:20px;border:1px solid var(--border)">${p.name}: $${(od.needOS?p.os:0)+(od.needOW?p.ow:0)}</span>`;}).join('')}
+          </div>
+          ${od.gvw>120000?`<div style="font-size:12px;color:var(--red);padding:6px 9px;background:var(--red-bg);border-radius:var(--r);margin-bottom:7px">⚠️ GVW ${od.gvw.toLocaleString()} lbs — heavy load surcharges apply. TX: $435 bracket. Verify exact fees with permit service.</div>`:''}
+          ${perm.restrictions.length?`<div style="font-size:12px;padding:7px 10px;background:var(--amber-bg);border-radius:var(--r);margin-bottom:7px"><strong>⚠️ Travel restrictions on your route:</strong><div style="margin-top:4px">${perm.restrictions.map(r=>`<div style="margin-bottom:2px">• ${r}</div>`).join('')}</div></div>`:''}
+          <div style="font-size:11px;color:var(--text2)">Base permit fees only. Actual costs vary by exact dimensions, weight, route, and county fees (TX adds $175–$1,000 county fees). Always verify with state DOT or a permit service before booking.</div>
+        </div>`;
+        $('rc-permits').style.display='block';
+        lastRC&&(lastRC.permitEst=perm.grandTotal);
+      }
+    }else $('rc-permits').style.display='none';
+    lastRC={orig:oC.name,dest:dC.name,equip,miles,low,mid,high,transit,hours,weight,cquote};
+    $('rc-results').style.display='block';
+  }catch(e){$('rc-loading').style.display='none';showRCErr(e.message||'Rate check failed.')}
+}
+
+function showRCErr(m){$('rc-err').textContent=m;$('rc-err').style.display='block';$('rc-loading').style.display='none'}
+
+// ── PERMIT ESTIMATES ──
+// STATE PERMIT FEES — Single trip, 2025 verified rates
+// OS = oversize base fee | OW = overweight base fee (80k-120k lbs bracket)
+// Heavier loads, larger dimensions, and more states crossed = higher actual cost
+// Sources: state DOT fee schedules, freedomheavyhaul.com, osowloads.com (April 2026)
+const STATE_PERMITS={
+  AL:{os:15, ow:75,  pilot:12, name:'Alabama',        restrict:''},
+  AZ:{os:15, ow:25,  pilot:14, name:'Arizona',        restrict:''},
+  AR:{os:32, ow:35,  pilot:12, name:'Arkansas',       restrict:''},
+  CA:{os:16, ow:16,  pilot:10, name:'California',     restrict:'No weekend travel >14ft wide. No night moves.'},
+  CO:{os:25, ow:50,  pilot:12, name:'Colorado',       restrict:''},
+  CT:{os:30, ow:95,  pilot:12, name:'Connecticut',    restrict:'No night or Sunday moves for OD loads.'},
+  DE:{os:20, ow:20,  pilot:12, name:'Delaware',       restrict:''},
+  FL:{os:7,  ow:25,  pilot:12, name:'Florida',        restrict:'Per-mile OW fee: $0.27/mile to 95k lbs. Higher brackets apply.'},
+  GA:{os:35, ow:50,  pilot:12, name:'Georgia',        restrict:''},
+  ID:{os:40, ow:128, pilot:14, name:'Idaho',          restrict:'OW annual = $128 + quarterly per-mile fees.'},
+  IL:{os:45, ow:80,  pilot:12, name:'Illinois',       restrict:'No holiday travel. County permits may be required.'},
+  IN:{os:35, ow:35,  pilot:12, name:'Indiana',        restrict:''},
+  IA:{os:25, ow:40,  pilot:14, name:'Iowa',           restrict:'Oct 2025: new ton fees per HF 979.'},
+  KS:{os:20, ow:25,  pilot:14, name:'Kansas',         restrict:''},
+  KY:{os:35, ow:80,  pilot:12, name:'Kentucky',       restrict:''},
+  LA:{os:50, ow:100, pilot:12, name:'Louisiana',      restrict:''},
+  ME:{os:35, ow:35,  pilot:12, name:'Maine',          restrict:''},
+  MD:{os:35, ow:75,  pilot:12, name:'Maryland',       restrict:''},
+  MA:{os:35, ow:75,  pilot:12, name:'Massachusetts',  restrict:'No night or weekend OD moves.'},
+  MI:{os:35, ow:90,  pilot:12, name:'Michigan',       restrict:'Permits required >12ft wide. Weekend OW hauls need separate permit.'},
+  MN:{os:25, ow:35,  pilot:14, name:'Minnesota',      restrict:''},
+  MS:{os:25, ow:30,  pilot:12, name:'Mississippi',    restrict:''},
+  MO:{os:30, ow:50,  pilot:12, name:'Missouri',       restrict:''},
+  MT:{os:15, ow:50,  pilot:14, name:'Montana',        restrict:''},
+  NE:{os:20, ow:20,  pilot:14, name:'Nebraska',       restrict:''},
+  NV:{os:35, ow:75,  pilot:14, name:'Nevada',         restrict:''},
+  NH:{os:25, ow:35,  pilot:12, name:'New Hampshire',  restrict:''},
+  NJ:{os:13, ow:22,  pilot:12, name:'New Jersey',     restrict:'$5/ton over 80k GVW. Strict routing required.'},
+  NM:{os:25, ow:25,  pilot:14, name:'New Mexico',     restrict:'OW >86,400 lbs: add $0.025/ton-mile. State Police escort=$300/day.'},
+  NY:{os:75, ow:100, pilot:12, name:'New York',       restrict:'No night travel. No weekend OD. Very strict enforcement.'},
+  NC:{os:50, ow:75,  pilot:12, name:'North Carolina', restrict:''},
+  ND:{os:20, ow:25,  pilot:14, name:'North Dakota',   restrict:''},
+  OH:{os:35, ow:75,  pilot:12, name:'Ohio',           restrict:'Separate permits required for weekend moves.'},
+  OK:{os:25, ow:30,  pilot:14, name:'Oklahoma',       restrict:''},
+  OR:{os:35, ow:90,  pilot:14, name:'Oregon',         restrict:'Per-mile weight fees apply over 98k lbs.'},
+  PA:{os:75, ow:100, pilot:12, name:'Pennsylvania',   restrict:'No weekend moves after noon Sat, no Sunday, no major holidays. Pilot car >90ft length or >13ft wide.'},
+  RI:{os:20, ow:35,  pilot:12, name:'Rhode Island',   restrict:''},
+  SC:{os:35, ow:50,  pilot:12, name:'South Carolina', restrict:''},
+  SD:{os:20, ow:20,  pilot:14, name:'South Dakota',   restrict:''},
+  TN:{os:35, ow:65,  pilot:12, name:'Tennessee',      restrict:''},
+  TX:{os:62, ow:210, pilot:14, name:'Texas',          restrict:'No Sunday travel >14ft wide. County fees: $175-$1000 depending on counties crossed. OW 80k-120k=$210, 120k-254k=$435.'},
+  UT:{os:25, ow:35,  pilot:14, name:'Utah',           restrict:''},
+  VT:{os:35, ow:35,  pilot:12, name:'Vermont',        restrict:''},
+  VA:{os:35, ow:75,  pilot:12, name:'Virginia',       restrict:''},
+  WA:{os:35, ow:70,  pilot:14, name:'Washington',     restrict:''},
+  WV:{os:35, ow:75,  pilot:12, name:'West Virginia',  restrict:''},
+  WI:{os:25, ow:50,  pilot:14, name:'Wisconsin',      restrict:''},
+  WY:{os:15, ow:30,  pilot:14, name:'Wyoming',        restrict:''},
+};
+// Backwards compat — keep these for any code that references them
+const STATE_OS=Object.fromEntries(Object.entries(STATE_PERMITS).map(([k,v])=>[k,v.os]));
+const STATE_OW=Object.fromEntries(Object.entries(STATE_PERMITS).map(([k,v])=>[k,v.ow]));
+
+function estimatePermits(o,d,od,hours){
+  // Common interstate route state lists
+  const ROUTES={
+    'TX-IL':['TX','OK','KS','MO','IL'],'TX-CA':['TX','NM','AZ','CA'],
+    'CA-WA':['CA','OR','WA'],'FL-NY':['FL','GA','SC','NC','VA','MD','NJ','NY'],
+    'TX-NY':['TX','AR','TN','KY','OH','PA','NJ','NY'],'IL-NY':['IL','IN','OH','PA','NY'],
+    'GA-OH':['GA','TN','KY','OH'],'TX-OH':['TX','OK','MO','IL','IN','OH'],
+    'CA-TX':['CA','AZ','NM','TX'],'WA-CA':['WA','OR','CA'],
+  };
+  const key=o+'-'+d, rkey=d+'-'+o;
+  let states=ROUTES[key]||ROUTES[rkey]||[o,d].filter(Boolean);
+  let osTotal=0,owTotal=0,restrictions=[];
+  states.forEach(st=>{
+    const p=STATE_PERMITS[st];if(!p)return;
+    if(od.needOS)osTotal+=p.os;
+    if(od.needOW)owTotal+=p.ow;
+    if(p.restrict)restrictions.push(p.name+': '+p.restrict);
+  });
+  // OW surcharge for very heavy loads (>120k lbs)
+  if(od.gvw>120000){const extra=Math.round((od.gvw-120000)/1000)*2;owTotal+=extra*states.length;}
+  // Pilot cars
+  let pilotTotal=0;
+  if(od.wid>=10){
+    const days=Math.max(1,Math.ceil((hours||8)/8));
+    const numPilots=od.wid>=16?2:od.wid>=14?1:1;
+    pilotTotal=numPilots*days*375; // $375/day per pilot car
+  }
+  const grandTotal=osTotal+owTotal+pilotTotal;
+  return{osTotal,owTotal,pilotTotal,grandTotal,states,restrictions};
+}
+
+// ── SEND TO OTHER TABS ──
+function sendToQuote(){
+  if(!lastRC)return;
+  $('qb-orig').value=lastRC.orig;$('qb-dest').value=lastRC.dest;
+  $('qb-equip').value=lastRC.equip;$('qb-miles').value=lastRC.miles;
+  gp('quote',document.querySelector('[data-p=quote]'));
+  onEqChange();
+}
+
+function sendToShipper(){
+  const src=lastQuote||lastRC;if(!src)return;
+  if(src.orig)$('sq-orig').value=src.orig;
+  if(src.dest)$('sq-dest').value=src.dest;
+  if(src.equip){const eqObj=EQ[src.equip];if(eqObj)$('sq-equip').value=eqObj.label;}
+  if(src.quote&&src.quote>0)$('sq-rate').value=src.quote;
+  if(src.weight)$('sq-weight').value=src.weight.toLocaleString();
+  gp('shipper',document.querySelector('[data-p=shipper]'));
+  updateSQAccs();
+}
+
+function copyRate(){
+  if(!lastRC)return;
+  const eq=EQ[lastRC.equip]||EQ.dryvan;
+  const t=`RATE REPORT — TOP DECK TRANSPORTATION\nLane: ${lastRC.orig} → ${lastRC.dest}\nEquipment: ${eq.label} | Miles: ${lastRC.miles.toLocaleString()}\n${'─'.repeat(45)}\nLOW:    $${lastRC.low.toLocaleString()} ($${(lastRC.low/lastRC.miles).toFixed(2)}/mi)\nMARKET: $${lastRC.mid.toLocaleString()} ($${(lastRC.mid/lastRC.miles).toFixed(2)}/mi)\nHIGH:   $${lastRC.high.toLocaleString()} ($${(lastRC.high/lastRC.miles).toFixed(2)}/mi)\n${lastRC.cquote?`Carrier quote: $${lastRC.cquote.toLocaleString()}`:''}`;
+  navigator.clipboard.writeText(t).then(()=>{const b=event.target.closest('button');const o=b.innerHTML;b.innerHTML='<i class="ti ti-check"></i> Copied!';b.style.color='var(--green)';setTimeout(()=>{b.innerHTML=o;b.style.color=''},2000)}).catch(()=>alert('Could not copy.'));
+}
+
+async function calcMiles(){
+  const orig=$('qb-orig').value.trim();const dest=$('qb-dest').value.trim();
+  if(!orig||!dest){alert('Enter origin and destination first.');return}
+  try{const[oC,dC]=await Promise.all([geocode(orig),geocode(dest)]);const route=await getRoute(oC,dC);$('qb-miles').value=route.miles;recalc()}
+  catch(e){alert('Could not calculate: '+e.message)}
+}
+
+// ── QUOTE BUILDER ──
+function setMode(mode){
+  qMode=mode;
+  ['broker','own','both'].forEach(m=>{const btn=$('mb-'+m);if(btn){btn.className='mode-btn'+(m===mode?' on':'')}});
+  $('qb-broker').style.display=mode==='own'?'none':'block';
+  $('qb-own').style.display=mode==='broker'?'none':'block';
+  recalc();
+}
+
+function onEqChange(){
+  const eq=$('qb-equip').value;
+  $('qb-reefer-wrap').style.display=eq==='reefer'?'block':'none';
+  $('qb-permits-b-wrap').style.display=['stepdeck','tridem','flatbed'].includes(eq)?'block':'none';
+  $('qb-permits-o-wrap').style.display=['stepdeck','tridem','flatbed'].includes(eq)?'block':'none';
+  $('qb-tarp-wrap').style.display=['flatbed','stepdeck'].includes(eq)?'block':'none';
+  $('qb-pilots-wrap').style.display=['stepdeck','tridem'].includes(eq)?'block':'none';
+  // Show quick-add accessorials for OD equipment
+  if(['flatbed','stepdeck','tridem'].includes(eq)&&accItems.length===0){
+    $('acc-quick').style.display='block';
+    $('acc-quick-btns').innerHTML=['crane_mobile','crane_facility','rigger','rigging','winch','blocking','tarping','detention','escort','permits'].map(id=>{
+      const t=ACCT.find(a=>a.id===id);
+      return`<button onclick="quickAddAcc('${id}')" style="font-size:12px;padding:5px 10px">${t.icon} ${t.label}</button>`;
+    }).join('');
+  }else $('acc-quick').style.display='none';
+  loadProfile();recalc();
+}
+
+function loadProfile(){
+  const eq=$('qb-equip').value;const p=mG('prof:'+eq);if(!p)return;
+  ['fuel','driver','ins','maint','overhead','tarp','reefer','permits','pilots'].forEach(f=>{const el=$('qb-'+f);if(el)el.value=p[f]||''});
+  recalc();
+}
+
+function recalc(){
+  const miles=parseFloat($('qb-miles').value)||0;
+  const margin=parseFloat($('qb-margin').value)||18;
+  const accTotal=getAccTotal();
+  // Broker
+  const carrier=parseFloat($('qb-carrier')?.value)||0;
+  const fsc=parseFloat($('qb-fsc')?.value)||0;
+  const lumper=parseFloat($('qb-lumper')?.value)||0;
+  const permB=parseFloat($('qb-permits-b')?.value)||0;
+  const bCost=carrier+fsc+lumper+permB+accTotal;
+  // Own
+  const fuel=parseFloat($('qb-fuel')?.value)||0;
+  const driver=parseFloat($('qb-driver')?.value)||0;
+  const ins=parseFloat($('qb-ins')?.value)||0;
+  const maint=parseFloat($('qb-maint')?.value)||0;
+  const overhead=parseFloat($('qb-overhead')?.value)||0;
+  const reefer=parseFloat($('qb-reefer')?.value)||0;
+  const permO=parseFloat($('qb-permits-o')?.value)||0;
+  const pilots=parseFloat($('qb-pilots')?.value)||0;
+  const tarp=parseFloat($('qb-tarp')?.value)||0;
+  const oCost=fuel+driver+ins+maint+overhead+reefer+permO+pilots+tarp+accTotal;
+  // Show/hide
+  $('qbr-broker').style.display=qMode!=='own'?'block':'none';
+  $('qbr-own').style.display=qMode!=='broker'?'block':'none';
+  $('qbr-both').style.display=qMode==='both'?'block':'none';
+  if(qMode!=='own'&&bCost>0){
+    const bQ=Math.round(bCost*(1+margin/100)),bP=bQ-bCost;
+    $('qbr-b-cost').textContent=fmt(bCost);$('qbr-b-quote').textContent=fmt(bQ);
+    $('qbr-b-profit').textContent=fmt(bP);$('qbr-b-margin').textContent=margin+'%';
+    $('qbr-b-break').innerHTML=
+      [['Carrier rate',carrier],['FSC',fsc],['Lumper',lumper],['Permits',permB],['Accessorials',accTotal]].filter(i=>i[1]>0).map(i=>fr(i[0],'$'+Math.round(i[1]).toLocaleString())).join('')+
+      `<div class="fr" style="border-top:2px solid var(--border2);margin-top:5px;padding-top:8px"><span class="fl" style="font-weight:800">Quote shipper</span><span class="fv" style="color:var(--green);font-size:16px;font-weight:900">${fmt(bQ)}</span></div>`;
+    lastQuote={orig:$('qb-orig').value,dest:$('qb-dest').value,equip:$('qb-equip').value,miles,quote:bQ,cost:bCost,profit:bP,margin,mode:'broker'};
+  }
+  if(qMode!=='broker'&&oCost>0){
+    const oQ=Math.round(oCost*(1+margin/100)),oP=oQ-oCost;
+    $('qbr-o-cost').textContent=fmt(oCost);$('qbr-o-floor').textContent=fmt(oCost);
+    $('qbr-o-quote').textContent=fmt(oQ);$('qbr-o-profit').textContent=fmt(oP);
+    $('qbr-o-cpm').textContent=fmtpm(oCost,miles);
+    $('qbr-o-break').innerHTML=
+      [['Fuel',fuel],['Driver pay',driver],['Insurance',ins],['Maintenance',maint],['Overhead',overhead],['Tarp',tarp],['Reefer fuel',reefer],['Permits',permO],['Pilot cars',pilots],['Accessorials',accTotal]].filter(i=>i[1]>0).map(i=>fr(i[0],'$'+Math.round(i[1]).toLocaleString())).join('')+
+      `<div class="fr" style="border-top:2px solid var(--border2);margin-top:5px;padding-top:8px"><span class="fl" style="font-weight:800">Quote shipper</span><span class="fv" style="color:var(--green);font-size:16px;font-weight:900">${fmt(oQ)}</span></div>`;
+    if(qMode==='own')lastQuote={orig:$('qb-orig').value,dest:$('qb-dest').value,equip:$('qb-equip').value,miles,quote:oQ,cost:oCost,profit:oP,margin,mode:'own'};
+  }
+  if(qMode==='both'&&bCost>0&&oCost>0){
+    const bQ=Math.round(bCost*(1+margin/100)),oQ=Math.round(oCost*(1+margin/100));
+    const bP=bQ-bCost,oP=oQ-oCost;
+    $('cmp-b-cost').textContent=fmt(bCost);$('cmp-b-quote').textContent=fmt(bQ);$('cmp-b-profit').textContent=fmt(bP);
+    $('cmp-o-cost').textContent=fmt(oCost);$('cmp-o-quote').textContent=fmt(oQ);$('cmp-o-profit').textContent=fmt(oP);
+    const winner=oP>bP?'own':'broker';const diff=Math.abs(oP-bP);
+    $('cmp-winner').innerHTML=`<div class="vrd vrd-pass"><div style="font-size:22px">${winner==='own'?'🚛':'🤝'}</div><div><div style="font-weight:800;font-size:14px">${winner==='own'?'Own truck more profitable':'Brokering more profitable'}</div><div style="font-size:12px;opacity:.85">$${diff.toLocaleString()} more profit with ${winner==='own'?'your truck':'a carrier'} on this load</div></div></div>`;
+    lastQuote={orig:$('qb-orig').value,dest:$('qb-dest').value,equip:$('qb-equip').value,miles,quote:winner==='own'?oQ:bQ,cost:winner==='own'?oCost:bCost,profit:winner==='own'?oP:bP,margin,mode:winner};
+  }
+  $('qb-results').style.display=(bCost>0||oCost>0)?'block':'none';
+}
+
+// ── ACCESSORIALS ──
+function getAccTotal(){return accItems.reduce((s,a)=>{const t=ACCT.find(x=>x.id===a.typeId);const rate=parseFloat(a.rate)||t?.default||0;return s+(rate*(parseFloat(a.qty)||1))},0)}
+
+function addAcc(typeId){
+  const type=typeId?ACCT.find(t=>t.id===typeId):ACCT[0];
+  const id='acc-'+(++accCtr);
+  accItems.push({id,typeId:typeId||'crane_mobile',qty:1,rate:type?.default||0,label:type?.label||'',billable:true});
+  $('acc-quick').style.display='none';
+  renderAccList();recalc();
+}
+
+function quickAddAcc(id){addAcc(id)}
+
+function renderAccList(){
+  const el=$('acc-list');if(!el)return;
+  if(!accItems.length){el.innerHTML='<div style="font-size:13px;color:var(--text2);text-align:center;padding:8px 0">No accessorials added.</div>';$('acc-total').style.display='none';return}
+  el.innerHTML=accItems.map(item=>{
+    const type=ACCT.find(t=>t.id===item.typeId)||ACCT[ACCT.length-1];
+    const total=(parseFloat(item.rate)||0)*(parseFloat(item.qty)||1);
+    return`<div class="acc-item">
+      <div style="display:flex;align-items:center;gap:7px;margin-bottom:8px;flex-wrap:wrap">
+        <span style="font-size:15px">${type.icon}</span>
+        <select onchange="updAccType('${item.id}',this.value)" style="flex:1;min-width:120px;font-size:13px">
+          ${ACCT.map(t=>`<option value="${t.id}"${t.id===item.typeId?' selected':''}>${t.label}</option>`).join('')}
+        </select>
+        <div style="display:flex;align-items:center;gap:4px;margin-left:auto">
+          <label style="font-size:11px;color:var(--text2)">Bill shipper</label>
+          <input type="checkbox" ${item.billable?'checked':''} onchange="updAccBill('${item.id}',this.checked)">
+        </div>
+        <button onclick="rmAcc('${item.id}')" style="font-size:12px;padding:4px 7px;color:var(--red)"><i class="ti ti-x"></i></button>
+      </div>
+      <div style="display:flex;gap:7px;align-items:flex-end;flex-wrap:wrap">
+        <div style="flex:1;min-width:100px"><label style="font-size:10px;color:var(--text2);font-weight:700;display:block;margin-bottom:3px">DESCRIPTION</label><input type="text" value="${item.label||type.label}" onchange="updAccLabel('${item.id}',this.value)" style="font-size:12px"></div>
+        <div style="width:65px"><label style="font-size:10px;color:var(--text2);font-weight:700;display:block;margin-bottom:3px">QTY</label><input type="text" value="${item.qty}" oninput="updAccQty('${item.id}',this.value)" style="font-size:12px;text-align:center"></div>
+        <div style="width:80px"><label style="font-size:10px;color:var(--text2);font-weight:700;display:block;margin-bottom:3px">RATE/${type.unit.toUpperCase()}</label><input type="text" value="${item.rate}" placeholder="$${type.default||0}" oninput="updAccRate('${item.id}',this.value)" style="font-size:12px;text-align:right"></div>
+        <div style="width:75px;text-align:right"><label style="font-size:10px;color:var(--text2);font-weight:700;display:block;margin-bottom:3px">TOTAL</label><div style="font-size:14px;font-weight:800;color:${total>0?'var(--amber)':'var(--text2)'}">$${total.toLocaleString()}</div></div>
+      </div>
+      ${item.typeId==='crane_mobile'?`<div style="font-size:11px;color:var(--amber);margin-top:6px;padding:4px 7px;background:var(--amber-bg);border-radius:4px">🏗️ Confirm mobilization included · verify operator certifications</div>`:''}
+      ${item.typeId==='crane_facility'?`<div style="font-size:11px;color:var(--blue);margin-top:6px;padding:4px 7px;background:var(--blue-bg);border-radius:4px">🏭 Get written confirmation whether facility crane is free or billed</div>`:''}
+      ${item.typeId==='rigger'?`<div style="font-size:11px;color:var(--amber);margin-top:6px;padding:4px 7px;background:var(--amber-bg);border-radius:4px">👷 Verify NCCCO or ASME B30 certification (OSHA required)</div>`:''}
+    </div>`;
+  }).join('');
+  const total=getAccTotal();
+  $('acc-total').style.display='flex';$('acc-total').style.justifyContent='space-between';$('acc-total-val').textContent='$'+total.toLocaleString();
+  recalc();
+}
+
+function updAccType(id,tid){const i=accItems.find(a=>a.id===id);if(i){i.typeId=tid;const t=ACCT.find(x=>x.id===tid);i.label=t?.label||'';i.rate=t?.default||0;renderAccList()}}
+function updAccLabel(id,v){const i=accItems.find(a=>a.id===id);if(i)i.label=v}
+function updAccQty(id,v){const i=accItems.find(a=>a.id===id);if(i){i.qty=v;renderAccList()}}
+function updAccRate(id,v){const i=accItems.find(a=>a.id===id);if(i){i.rate=parseFloat(v)||0;renderAccList()}}
+function updAccBill(id,v){const i=accItems.find(a=>a.id===id);if(i)i.billable=v}
+function rmAcc(id){accItems=accItems.filter(a=>a.id!==id);renderAccList()}
+
+// ── COST PROFILES ──
+function showProf(eq,el){
+  curProf=eq;
+  document.querySelectorAll('#prof-tabs button').forEach(b=>b.className='mode-btn');
+  if(el)el.className='mode-btn on';
+  const labels={dryvan:'Dry van',reefer:'Reefer',flatbed:'Flatbed',stepdeck:'Step deck',hotshot:'Hot shot',ltl:'LTL',tridem:'Tridem'};
+  $('prof-title').textContent=(labels[eq]||eq)+' — cost profile';
+  $('pf-reefer-row').style.display=eq==='reefer'?'block':'none';
+  $('pf-tarp-row').style.display=['flatbed','stepdeck'].includes(eq)?'block':'none';
+  $('pf-permits-row').style.display=['stepdeck','tridem','flatbed'].includes(eq)?'block':'none';
+  $('pf-pilots-row').style.display=eq==='tridem'?'block':'none';
+  const saved=mG('prof:'+eq);
+  ['fuel','driver','ins','maint','overhead','tarp','reefer','permits','pilots'].forEach(f=>{const el2=$('pf-'+f);if(el2)el2.value=saved&&saved[f]?saved[f]:''});
+  previewProf();
+}
+
+function previewProf(){
+  const vals={fuel:parseFloat($('pf-fuel')?.value)||0,driver:parseFloat($('pf-driver')?.value)||0,ins:parseFloat($('pf-ins')?.value)||0,maint:parseFloat($('pf-maint')?.value)||0,overhead:parseFloat($('pf-overhead')?.value)||0,tarp:parseFloat($('pf-tarp')?.value)||0,reefer:parseFloat($('pf-reefer')?.value)||0,permits:parseFloat($('pf-permits')?.value)||0,pilots:parseFloat($('pf-pilots')?.value)||0};
+  const total=Object.values(vals).reduce((a,b)=>a+b,0);
+  if(!total){$('pf-preview').style.display='none';return}
+  const items=[['Fuel',vals.fuel],['Driver pay',vals.driver],['Insurance',vals.ins],['Maintenance',vals.maint],['Overhead',vals.overhead],['Avg tarp',vals.tarp],['Reefer fuel',vals.reefer],['Avg permits',vals.permits],['Avg pilot cars',vals.pilots]].filter(i=>i[1]>0);
+  $('pf-preview-content').innerHTML=items.map(i=>fr(i[0],'$'+i[1].toLocaleString())).join('')+`<div class="fr" style="border-top:2px solid var(--border2);margin-top:5px;padding-top:7px"><span class="fl" style="font-weight:800">Total avg cost / load</span><span class="fv" style="color:var(--red);font-size:15px;font-weight:900">$${Math.round(total).toLocaleString()}</span></div>`;
+  $('pf-preview').style.display='block';
+}
+
+function saveProf(){
+  const eq=curProf;
+  mS('prof:'+eq,{fuel:$('pf-fuel')?.value||0,driver:$('pf-driver')?.value||0,ins:$('pf-ins')?.value||0,maint:$('pf-maint')?.value||0,overhead:$('pf-overhead')?.value||0,tarp:$('pf-tarp')?.value||0,reefer:$('pf-reefer')?.value||0,permits:$('pf-permits')?.value||0,pilots:$('pf-pilots')?.value||0});
+  const s=$('pf-saved');s.style.display='flex';setTimeout(()=>s.style.display='none',2000);
+}
+
+function saveProfile(){
+  const eq=$('qb-equip').value;
+  mS('prof:'+eq,{fuel:$('qb-fuel')?.value||0,driver:$('qb-driver')?.value||0,ins:$('qb-ins')?.value||0,maint:$('qb-maint')?.value||0,overhead:$('qb-overhead')?.value||0,reefer:$('qb-reefer')?.value||0,permits:$('qb-permits-o')?.value||0,pilots:$('qb-pilots')?.value||0});
+  alert('Profile saved for '+(EQ[eq]?.label||eq));
+}
+
+// ── LANE ANALYTICS ──
+function buildLanes(){
+  const loads=mK('load:').map(k=>mG(k)).filter(Boolean).filter(l=>parseFloat(l.rate)>0);
+  if(!loads.length){$('lanes-content').innerHTML='<div class="empty"><i class="ti ti-map-route"></i><p>No loads with rates logged. Log loads in the Vetting tool to see lane analytics here.</p></div>';return}
+  const lanes={};
+  loads.forEach(l=>{const o=(l.orig||'').trim(),d=(l.dest||'').trim();if(!o||!d)return;const k=o+' → '+d;if(!lanes[k]){lanes[k]={orig:o,dest:d,loads:[],rates:[]}}lanes[k].loads.push(l);lanes[k].rates.push(parseFloat(l.rate))});
+  const sorted=Object.entries(lanes).sort((a,b)=>{const aa=a[1].rates.reduce((s,r)=>s+r,0)/a[1].rates.length;const bb=b[1].rates.reduce((s,r)=>s+r,0)/b[1].rates.length;return bb-aa});
+  const tot=loads.reduce((s,l)=>s+parseFloat(l.rate),0);
+  $('lanes-content').innerHTML=`
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(80px,1fr));gap:6px;margin-bottom:14px">
+      <div class="met"><div class="ml">Loads</div><div class="mv">${loads.length}</div></div>
+      <div class="met"><div class="ml">Revenue</div><div class="mv" style="font-size:14px;color:var(--green)">$${Math.round(tot).toLocaleString()}</div></div>
+      <div class="met"><div class="ml">Avg rate</div><div class="mv" style="font-size:15px">$${Math.round(tot/loads.length).toLocaleString()}</div></div>
+      <div class="met"><div class="ml">Lanes</div><div class="mv">${sorted.length}</div></div>
+    </div>
+    ${sorted.map(([lane,data])=>{
+      const avg=Math.round(data.rates.reduce((s,r)=>s+r,0)/data.rates.length);
+      const mn=Math.min(...data.rates),mx=Math.max(...data.rates);
+      return`<div class="card" style="margin-bottom:8px">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:7px">
+          <div><div style="font-weight:800;font-size:14px">${data.orig} → ${data.dest}</div>
+          <div style="font-size:12px;color:var(--text2)">${data.loads.length} load${data.loads.length!==1?'s':''} · $${Math.round(mn).toLocaleString()}–$${Math.round(mx).toLocaleString()}</div></div>
+          <div style="text-align:right"><div style="font-size:22px;font-weight:900;color:var(--green)">$${avg.toLocaleString()}</div><div style="font-size:11px;color:var(--text2)">avg rate</div></div>
+        </div>
+        <button onclick="prefill('${data.orig}','${data.dest}')" style="font-size:11px;padding:4px 9px;margin-top:8px"><i class="ti ti-calculator"></i> Check rate</button>
+      </div>`;
+    }).join('')}`;
+}
+
+function prefill(orig,dest){$('rc-orig').value=orig;$('rc-dest').value=dest;gp('rates',document.querySelector('[data-p=rates]'))}
+
+// ── SHIPPER QUOTE ──
+function updateSQAccs(){
+  const billable=accItems.filter(a=>a.billable&&(parseFloat(a.rate)||0)*(parseFloat(a.qty)||1)>0);
+  if(!billable.length){$('sq-acc-section').style.display='none';return}
+  $('sq-acc-list').innerHTML=billable.map(item=>{
+    const type=ACCT.find(t=>t.id===item.typeId)||ACCT[ACCT.length-1];
+    const rate=parseFloat(item.rate)||type.default||0;
+    const qty=parseFloat(item.qty)||1;
+    const total=rate*qty;
+    return fr(`${type.icon} ${item.label||type.label}${qty>1?' ('+qty+' '+type.unit+' @ $'+rate+'/'+type.unit+')':''}`,`$${total.toLocaleString()}`);
+  }).join('');
+  $('sq-acc-section').style.display='block';
+}
+
+function genSQ(){updateSQAccs();
+  const shipper=$('sq-shipper').value||'[Shipper]';
+  const contact=$('sq-contact').value;
+  const orig=$('sq-orig').value||'—';const dest=$('sq-dest').value||'—';
+  const equip=$('sq-equip').value||'—';const commodity=$('sq-commodity').value||'—';
+  const weight=$('sq-weight').value||'—';const pickup=$('sq-pickup').value||'—';
+  const delivery=$('sq-delivery').value||'—';
+  const rate=parseFloat($('sq-rate').value)||0;
+  const valid=$('sq-valid').value||'48 hours';
+  const special=$('sq-special').value;const notes=$('sq-notes').value;
+  const qNum='TDT-'+Date.now().toString().slice(-6);
+  const billable=accItems.filter(a=>a.billable);
+  const accTotal=billable.reduce((s,a)=>{const t=ACCT.find(x=>x.id===a.typeId);return s+(parseFloat(a.rate)||t?.default||0)*(parseFloat(a.qty)||1)},0);
+  const accRows=billable.map(a=>{const t=ACCT.find(x=>x.id===a.typeId)||ACCT[ACCT.length-1];const r=parseFloat(a.rate)||t.default||0;const q=parseFloat(a.qty)||1;return`<tr><td style="padding:4px 0;color:#64748b;font-size:12px">${t.icon} ${a.label||t.label}${q>1?' ('+q+' '+t.unit+')':''}</td><td style="padding:4px 0;font-weight:700;text-align:right;color:#b45309">$${(r*q).toLocaleString()}</td></tr>`}).join('');
+  $('sq-preview').innerHTML=`
+    <div style="background:white;border:2px solid #1d4ed8;border-radius:12px;padding:20px 22px;font-family:-apple-system,sans-serif" id="sq-print-area">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:18px;flex-wrap:wrap;gap:9px">
+        <div><div style="font-size:21px;font-weight:900;color:#1d4ed8">TOP DECK TRANSPORTATION</div><div style="font-size:12px;color:#64748b">Freight Quote</div></div>
+        <div style="text-align:right"><div style="font-size:11px;color:#64748b;font-weight:700">Quote #</div><div style="font-size:16px;font-weight:800">${qNum}</div><div style="font-size:12px;color:#64748b">${new Date().toLocaleDateString()}</div></div>
+      </div>
+      <div style="background:#f8fafc;border-radius:8px;padding:11px 14px;margin-bottom:14px">
+        <div style="font-size:11px;font-weight:700;color:#94a3b8;text-transform:uppercase;margin-bottom:6px">Prepared for</div>
+        <div style="font-size:15px;font-weight:800">${shipper}</div>
+        ${contact?`<div style="font-size:13px;color:#64748b">Attn: ${contact}</div>`:''}
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px">
+        <div style="background:#f8fafc;border-radius:8px;padding:11px"><div style="font-size:10px;font-weight:700;color:#94a3b8;text-transform:uppercase;margin-bottom:5px">Pickup</div><div style="font-weight:800;font-size:14px">${orig}</div><div style="font-size:12px;color:#64748b">${pickup}</div></div>
+        <div style="background:#f8fafc;border-radius:8px;padding:11px"><div style="font-size:10px;font-weight:700;color:#94a3b8;text-transform:uppercase;margin-bottom:5px">Delivery</div><div style="font-weight:800;font-size:14px">${dest}</div><div style="font-size:12px;color:#64748b">${delivery}</div></div>
+      </div>
+      <div style="border:1px solid #e2e8f0;border-radius:8px;padding:12px 14px;margin-bottom:14px">
+        <table style="width:100%;font-size:13px;border-collapse:collapse">
+          <tr><td style="padding:5px 0;color:#64748b">Equipment</td><td style="padding:5px 0;font-weight:700;text-align:right">${equip}</td></tr>
+          <tr style="border-top:1px solid #f1f5f9"><td style="padding:5px 0;color:#64748b">Commodity</td><td style="padding:5px 0;font-weight:700;text-align:right">${commodity}</td></tr>
+          <tr style="border-top:1px solid #f1f5f9"><td style="padding:5px 0;color:#64748b">Weight</td><td style="padding:5px 0;font-weight:700;text-align:right">${weight} lbs</td></tr>
+          ${special?`<tr style="border-top:1px solid #f1f5f9"><td style="padding:5px 0;color:#64748b">Requirements</td><td style="padding:5px 0;font-weight:700;text-align:right">${special}</td></tr>`:''}
+        </table>
+      </div>
+      <div style="background:#eff6ff;border:2px solid #1d4ed8;border-radius:10px;padding:14px 18px;margin-bottom:14px">
+        ${accTotal>0?`<table style="width:100%;font-size:13px;border-collapse:collapse;margin-bottom:10px">
+          <tr><td style="padding:3px 0;color:#1d4ed8">Base freight rate</td><td style="padding:3px 0;font-weight:700;text-align:right;color:#1d4ed8">$${Math.max(0,rate-accTotal).toLocaleString()}</td></tr>
+          ${accRows}
+        </table><div style="border-top:1px solid #bfdbfe;margin-bottom:10px"></div>`:''}
+        <div style="text-align:center"><div style="font-size:11px;font-weight:700;color:#1d4ed8;text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px">All-in Rate</div>
+        <div style="font-size:36px;font-weight:900;color:#1d4ed8">${rate>0?'$'+rate.toLocaleString():'[RATE]'}</div>
+        <div style="font-size:12px;color:#64748b">Valid for ${valid}</div></div>
+      </div>
+      ${notes?`<div style="background:#f8fafc;border-radius:8px;padding:11px 13px;margin-bottom:14px;font-size:13px;color:#64748b">${notes}</div>`:''}
+      <div style="font-size:11px;color:#94a3b8;border-top:1px solid #e2e8f0;padding-top:10px">
+        <strong>Terms:</strong> All-inclusive. Subject to capacity availability. Valid ${valid} from date of issue. Carrier liability per Carmack Amendment. Payment net 30 from delivery.
+      </div>
+    </div>`;
+  $('sq-preview').style.display='block';
+}
+
+function printSQ(){
+  genSQ();
+  setTimeout(()=>{
+    const content=$('sq-print-area')?.innerHTML;if(!content){alert('Generate preview first.');return}
+    const w=window.open('','_blank','width=780,height=1000');
+    w.document.write(`<!DOCTYPE html><html><head><title>Quote — Top Deck Transportation</title><style>body{font-family:-apple-system,sans-serif;max-width:680px;margin:0 auto;padding:24px;color:#0f172a}@media print{body{padding:10px}}</style></head><body>${content}<script>window.onload=()=>window.print()<\/script></body></html>`);
+    w.document.close();
+  },300);
+}
+
+function copySQ(){
+  genSQ();
+  const shipper=$('sq-shipper').value||'[Shipper]';const orig=$('sq-orig').value||'—';const dest=$('sq-dest').value||'—';
+  const equip=$('sq-equip').value;const rate=$('sq-rate').value||'[RATE]';const pickup=$('sq-pickup').value||'—';
+  const delivery=$('sq-delivery').value||'—';const weight=$('sq-weight').value||'—';const valid=$('sq-valid').value||'48 hrs';
+  const special=$('sq-special').value;const notes=$('sq-notes').value;const qNum='TDT-'+Date.now().toString().slice(-6);
+  const billable=accItems.filter(a=>a.billable);
+  const accLines=billable.map(a=>{const t=ACCT.find(x=>x.id===a.typeId)||ACCT[ACCT.length-1];const r=parseFloat(a.rate)||t.default||0;const q=parseFloat(a.qty)||1;return`  ${t.label}: $${(r*q).toLocaleString()}`}).join('\n');
+  const t=`FREIGHT QUOTE — TOP DECK TRANSPORTATION\nQuote #: ${qNum} | ${new Date().toLocaleDateString()}\n${'─'.repeat(45)}\nTo: ${shipper}\n${'─'.repeat(45)}\nPICKUP:   ${orig} | ${pickup}\nDELIVERY: ${dest} | ${delivery}\n${'─'.repeat(45)}\nEquipment: ${equip}\nWeight:    ${weight} lbs\n${special?`Requirements: ${special}\n`:''}${'─'.repeat(45)}\n${accLines?`BASE RATE + ACCESSORIALS:\n${accLines}\n`:''}ALL-IN RATE: $${rate}\n${'─'.repeat(45)}\nQuote valid: ${valid}\n${notes?notes+'\n':''}Terms: All-inclusive. Payment net 30 from delivery.\nContact Top Deck Transportation to confirm.`;
+  navigator.clipboard.writeText(t).then(()=>{const b=event.target.closest('button');const o=b.innerHTML;b.innerHTML='<i class="ti ti-check"></i> Copied!';b.style.color='var(--green)';setTimeout(()=>{b.innerHTML=o;b.style.color=''},2000)}).catch(()=>alert('Could not copy.'));
+}
+
+// ── READ URL PARAMS (carrier pre-fill from vetting tool) ──
+function readParams(){
+  const params=new URLSearchParams(window.location.search);
+  const dot=params.get('dot');const name=params.get('name');
+  if(dot||name){
+    // Show a banner about the carrier
+    const banner=document.createElement('div');
+    banner.style.cssText='background:var(--blue-bg);border:1px solid var(--blue-b);border-radius:var(--r2);padding:10px 14px;margin:10px 14px 0;font-size:13px;display:flex;align-items:center;gap:8px';
+    banner.innerHTML=`<i class="ti ti-shield-check" style="color:var(--blue);font-size:16px"></i><div style="flex:1">Building quote for <strong>${name||'DOT# '+dot}</strong>${dot?` (DOT# ${dot})`:''}</div><a href="vetting.html" style="font-size:12px;color:var(--blue);text-decoration:none">← Back to vetting</a>`;
+    document.querySelector('.main').insertBefore(banner,document.querySelector('.main').firstChild);
+  }
+}
+
+
+// ═══════════════════════════════════════════════════
+// FSC CALCULATOR + CURRENCY CONVERTER
+// ═══════════════════════════════════════════════════
+
+let fxRate = null; // CAD per 1 USD (e.g. 1.36 means 1 USD = 1.36 CAD)
+let fxBase = 'CAD'; // which currency user is entering
+
+// ── Fetch live FX rate (CAD/USD) ──
+async function fetchFXRate() {
+  const el = document.getElementById('fx-rate-display');
+  if(el) el.textContent = 'Fetching live rate...';
+  try {
+    // Use exchangerate-api (free, no key needed for basic)
+    const r = await fetch('https://open.er-api.com/v6/latest/USD');
+    const d = await r.json();
+    if(d.rates && d.rates.CAD) {
+      fxRate = d.rates.CAD; // 1 USD = X CAD
+      const cadPerUsd = fxRate.toFixed(4);
+      const usdPerCad = (1/fxRate).toFixed(4);
+      if(el) el.textContent = `Live rate: 1 USD = ${cadPerUsd} CAD  |  1 CAD = ${usdPerCad} USD  (${new Date().toLocaleTimeString()})`;
+      mS('fxRate', {rate:fxRate, ts:Date.now()});
+      buildFXTable();
+      calcFX();
+      calcDual();
+    }
+  } catch(e) {
+    // Fallback to saved rate
+    const saved = mG('fxRate');
+    if(saved && saved.rate) {
+      fxRate = saved.rate;
+      if(el) el.textContent = `Saved rate: 1 USD = ${fxRate.toFixed(4)} CAD (tap refresh for live)`;
+    } else {
+      fxRate = 1.37; // approximate fallback
+      if(el) el.textContent = `Offline rate: 1 USD ≈ 1.37 CAD (tap refresh for live rate)`;
+    }
+    buildFXTable();calcFX();calcDual();
+  }
+}
+
+function setFXBase(cur) {
+  fxBase = cur;
+  document.getElementById('fx-cad-btn').className = 'mode-btn' + (cur==='CAD'?' on':'');
+  document.getElementById('fx-usd-btn').className = 'mode-btn' + (cur==='USD'?' on':'');
+  calcFX();
+}
+
+function flipFX() {
+  fxBase = fxBase === 'CAD' ? 'USD' : 'CAD';
+  document.getElementById('fx-cad-btn').className = 'mode-btn' + (fxBase==='CAD'?' on':'');
+  document.getElementById('fx-usd-btn').className = 'mode-btn' + (fxBase==='USD'?' on':'');
+  // swap the amount too
+  const el = document.getElementById('fx-amount');
+  if(el.value && fxRate) {
+    const amt = parseFloat(el.value.replace(/[^0-9.]/g,''))||0;
+    if(amt > 0) {
+      const converted = fxBase === 'USD' ? amt / fxRate : amt * fxRate;
+      el.value = Math.round(converted).toString();
+    }
+  }
+  calcFX();
+}
+
+function calcFX() {
+  if(!fxRate) return;
+  const amt = parseFloat((document.getElementById('fx-amount')?.value||'').replace(/[^0-9.]/g,''))||0;
+  if(!amt) { document.getElementById('fx-result').style.display='none'; return; }
+  let cadAmt, usdAmt;
+  if(fxBase === 'CAD') { cadAmt = amt; usdAmt = amt / fxRate; }
+  else { usdAmt = amt; cadAmt = amt * fxRate; }
+  document.getElementById('fx-from-label').textContent = fxBase;
+  document.getElementById('fx-from-val').textContent = '$' + Math.round(fxBase==='CAD'?cadAmt:usdAmt).toLocaleString();
+  document.getElementById('fx-to-label').textContent = fxBase==='CAD'?'USD':'CAD';
+  document.getElementById('fx-to-val').textContent = '$' + Math.round(fxBase==='CAD'?usdAmt:cadAmt).toLocaleString();
+  document.getElementById('fx-result').style.display = 'block';
+}
+
+function buildFXTable() {
+  if(!fxRate) return;
+  const amounts = [1000,2000,3000,4000,5000,6000,7000,8000,10000,12000,15000];
+  const el = document.getElementById('fx-table-content');
+  if(!el) return;
+  el.innerHTML = `
+    <div style="display:flex;font-size:11px;font-weight:700;color:var(--text2);padding:4px 0;border-bottom:2px solid var(--border2)">
+      <span style="flex:1">CAD</span><span style="flex:1;text-align:right">USD</span>
+    </div>
+    ${amounts.map(a=>`<div style="display:flex;padding:5px 0;border-bottom:1px solid var(--border);font-size:13px">
+      <span style="flex:1;color:var(--red)">$${a.toLocaleString()}</span>
+      <span style="flex:1;text-align:right;color:var(--blue)">$${Math.round(a/fxRate).toLocaleString()}</span>
+    </div>`).join('')}
+  `;
+  document.getElementById('fx-table').style.display = 'block';
+}
+
+function calcDual() {
+  if(!fxRate) return;
+  const rate = parseFloat((document.getElementById('dual-rate')?.value||'').replace(/[^0-9.]/g,''))||0;
+  const cost = parseFloat((document.getElementById('dual-cost')?.value||'').replace(/[^0-9.]/g,''))||0;
+  const cur = document.getElementById('dual-cur')?.value || 'CAD';
+  if(!rate) { document.getElementById('dual-result').style.display='none'; return; }
+  const isCad = cur === 'CAD';
+  const rateCAD = isCad ? rate : rate * fxRate;
+  const rateUSD = isCad ? rate / fxRate : rate;
+  const costCAD = cost>0 ? (isCad ? cost : cost * fxRate) : 0;
+  const costUSD = cost>0 ? (isCad ? cost / fxRate : cost) : 0;
+  const profitCAD = cost>0 ? rateCAD - costCAD : 0;
+  const profitUSD = cost>0 ? rateUSD - costUSD : 0;
+  const margin = costCAD>0 ? ((profitCAD/rateCAD)*100).toFixed(1) : 0;
+  document.getElementById('dual-result').innerHTML = `
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px">
+      <div style="background:var(--red-bg);border:1px solid var(--red-b);border-radius:var(--r2);padding:12px;text-align:center">
+        <div style="font-size:10px;font-weight:700;color:var(--red);text-transform:uppercase;margin-bottom:4px">In CAD</div>
+        <div style="font-size:26px;font-weight:900;color:var(--red)">$${Math.round(rateCAD).toLocaleString()}</div>
+        ${cost>0?`<div style="font-size:12px;color:var(--text2);margin-top:5px">Cost: $${Math.round(costCAD).toLocaleString()}</div><div style="font-size:13px;font-weight:700;color:var(--green)">Profit: $${Math.round(profitCAD).toLocaleString()}</div>`:''}
+      </div>
+      <div style="background:var(--blue-bg);border:1px solid var(--blue-b);border-radius:var(--r2);padding:12px;text-align:center">
+        <div style="font-size:10px;font-weight:700;color:var(--blue);text-transform:uppercase;margin-bottom:4px">In USD</div>
+        <div style="font-size:26px;font-weight:900;color:var(--blue)">$${Math.round(rateUSD).toLocaleString()}</div>
+        ${cost>0?`<div style="font-size:12px;color:var(--text2);margin-top:5px">Cost: $${Math.round(costUSD).toLocaleString()}</div><div style="font-size:13px;font-weight:700;color:var(--green)">Profit: $${Math.round(profitUSD).toLocaleString()}</div>`:''}
+      </div>
+    </div>
+    ${cost>0?`<div style="font-size:13px;font-weight:700;text-align:center;color:${parseFloat(margin)>=15?'var(--green)':parseFloat(margin)>=10?'var(--amber)':'var(--red)'}">Margin: ${margin}% ${parseFloat(margin)>=18?'✓ Good':parseFloat(margin)>=12?'⚠️ Tight':'✗ Too low'}</div>`:''}
+    <div style="font-size:11px;color:var(--text2);margin-top:7px;text-align:center">Rate: 1 USD = ${fxRate.toFixed(4)} CAD</div>
+  `;
+  document.getElementById('dual-result').style.display = 'block';
+}
+
+// ── FUEL SURCHARGE CALCULATOR ──
+async function fetchDiesel() {
+  const noteEl = document.getElementById('fsc-diesel-note');
+  if(noteEl) noteEl.textContent = 'Fetching DOE rate...';
+  try {
+    // EIA API - free, no key for basic
+    const r = await fetch('https://api.eia.gov/v2/petroleum/pri/gnd/data/?api_key=DEMO_KEY&frequency=weekly&data[0]=value&facets[series][]=EMD_EPD2DXL0_PTE_NUS_DPG&sort[0][column]=period&sort[0][direction]=desc&length=1');
+    const d = await r.json();
+    const val = d?.response?.data?.[0]?.value;
+    if(val) {
+      document.getElementById('fsc-diesel').value = parseFloat(val).toFixed(2);
+      if(noteEl) noteEl.textContent = `DOE national avg: $${parseFloat(val).toFixed(2)}/gal (${d.response.data[0].period})`;
+      calcFSC();
+    } else throw new Error('no data');
+  } catch(e) {
+    if(noteEl) noteEl.textContent = 'Could not fetch live rate. Enter manually from eia.gov';
+  }
+}
+
+function calcFSC() {
+  const diesel = parseFloat(document.getElementById('fsc-diesel')?.value)||0;
+  const base   = parseFloat(document.getElementById('fsc-base')?.value)||2.50;
+  const miles  = parseFloat(document.getElementById('fsc-miles')?.value)||0;
+  const mpg    = parseFloat(document.getElementById('fsc-mpg')?.value)||6.5;
+  if(!diesel || diesel <= base) {
+    document.getElementById('fsc-result').style.display='none';
+    return;
+  }
+  // Standard FSC formula: (current - base) / mpg = FSC per mile
+  const fscPerMile = (diesel - base) / mpg;
+  const fscPct = (fscPerMile / (diesel / mpg) * 100);
+  const totalFSC = miles > 0 ? fscPerMile * miles : 0;
+  const fuelCost = miles > 0 ? (miles / mpg) * diesel : 0;
+  document.getElementById('fsc-pct').textContent = fscPct.toFixed(1) + '%';
+  document.getElementById('fsc-pm').textContent = '$' + fscPerMile.toFixed(3) + '/mi';
+  document.getElementById('fsc-total').textContent = totalFSC > 0 ? '$' + Math.round(totalFSC).toLocaleString() : '—';
+  document.getElementById('fsc-fuel-cost').textContent = fuelCost > 0 ? '$' + Math.round(fuelCost).toLocaleString() : '—';
+  document.getElementById('fsc-breakdown').innerHTML = `
+    Diesel: $${diesel.toFixed(2)}/gal − Base: $${base.toFixed(2)}/gal = $${(diesel-base).toFixed(2)} over base<br>
+    $${(diesel-base).toFixed(2)} ÷ ${mpg} MPG = <strong>$${fscPerMile.toFixed(3)}/mile FSC</strong>
+    ${miles>0?`<br>${miles.toLocaleString()} miles × $${fscPerMile.toFixed(3)} = <strong>$${Math.round(totalFSC).toLocaleString()} total FSC</strong>`:''}
+  `;
+  document.getElementById('fsc-result').style.display = 'block';
+}
+
+// Tools tab init handled inline in gp()
+
+// Load saved FX rate on startup
+(function(){
+  const saved = mG('fxRate');
+  if(saved && saved.rate && (Date.now()-saved.ts) < 86400000) {
+    fxRate = saved.rate;
+    const el = document.getElementById('fx-rate-display');
+    if(el) el.textContent = `Saved rate: 1 USD = ${fxRate.toFixed(4)} CAD (${new Date(saved.ts).toLocaleString()}) — tap refresh for live`;
+    buildFXTable();
+  }
+})();
+
+
+readParams();
+</script>
+</body>
+</html>

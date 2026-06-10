@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carrier Vetting — Top Deck</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.10.0/dist/tabler-icons.min.css">
+<style>
+:root{--bg:#fff;--bg2:#f8fafc;--bg3:#f1f5f9;--text:#0f172a;--text2:#64748b;--text3:#94a3b8;--border:rgba(15,23,42,.08);--border2:rgba(15,23,42,.15);--blue:#1d4ed8;--blue-bg:#eff6ff;--blue-b:#bfdbfe;--green:#15803d;--green-bg:#f0fdf4;--green-b:#86efac;--amber:#b45309;--amber-bg:#fffbeb;--amber-b:#fcd34d;--red:#b91c1c;--red-bg:#fef2f2;--red-b:#fca5a5;--r:8px;--r2:12px;}
+@media(prefers-color-scheme:dark){:root{--bg:#0f172a;--bg2:#1e293b;--bg3:#0a0f1e;--text:#f1f5f9;--text2:#94a3b8;--text3:#475569;--border:rgba(241,245,249,.07);--border2:rgba(241,245,249,.14);--blue:#60a5fa;--blue-bg:#1e3a5f;--blue-b:#1e40af;--green:#4ade80;--green-bg:#14532d;--green-b:#166534;--amber:#fbbf24;--amber-bg:#451a03;--amber-b:#78350f;--red:#f87171;--red-bg:#450a0a;--red-b:#7f1d1d;}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg3);color:var(--text);font-size:14px;line-height:1.5;min-height:100vh}
+/* SETUP */
+#setup{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.scard{background:var(--bg);border-radius:16px;max-width:420px;width:100%;padding:32px;box-shadow:0 8px 40px rgba(0,0,0,.12)}
+/* HEADER */
+.hdr{background:var(--bg);border-bottom:1px solid var(--border);padding:0 14px;height:50px;display:flex;align-items:center;gap:8px;position:sticky;top:0;z-index:100}
+.hdr-r{margin-left:auto;display:flex;gap:6px}
+/* NAV */
+.nav{background:var(--bg);border-bottom:1px solid var(--border);display:flex;overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nb{padding:10px 13px;font-size:12px;border:none;background:transparent;color:var(--text2);cursor:pointer;white-space:nowrap;border-bottom:2px solid transparent;font-weight:600;display:flex;align-items:center;gap:4px}
+.nb.on{color:var(--blue);border-bottom-color:var(--blue)}
+.cnt{background:#dc2626;color:#fff;font-size:10px;padding:1px 5px;border-radius:10px;font-weight:700}
+/* MAIN */
+.main{max-width:720px;margin:0 auto;padding:14px}
+.page{display:none}.page.on{display:block}
+.card{background:var(--bg);border:1px solid var(--border);border-radius:var(--r2);padding:14px 16px;margin-bottom:10px}
+.sec{font-size:10px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:9px}
+/* VERDICT */
+.vrd{border-radius:var(--r2);padding:14px 16px;margin-bottom:14px;display:flex;align-items:flex-start;gap:12px}
+.vrd-pass{background:var(--green-bg);border:1.5px solid var(--green-b)}.vrd-warn{background:var(--amber-bg);border:1.5px solid var(--amber-b)}.vrd-fail{background:var(--red-bg);border:1.5px solid var(--red-b)}
+.vrd-icon{font-size:26px;flex-shrink:0}.vrd-title{font-size:17px;font-weight:800;margin-bottom:2px}.vrd-sub{font-size:12px;opacity:.85}
+/* BADGES */
+.bdg{display:inline-flex;align-items:center;font-size:11px;padding:2px 8px;border-radius:20px;font-weight:700}
+.bg{background:var(--green-bg);color:var(--green)}.br{background:var(--red-bg);color:var(--red)}.ba{background:var(--amber-bg);color:var(--amber)}.bb{background:var(--blue-bg);color:var(--blue)}.bgr{background:var(--bg2);color:var(--text2)}
+/* ROWS */
+.fr{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border);font-size:13px;gap:8px;flex-wrap:wrap}
+.fr:last-child{border-bottom:none}.fl{color:var(--text2);font-size:12px}.fv{font-weight:600;text-align:right}
+/* SIGNAL */
+.sig{display:flex;align-items:flex-start;gap:8px;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px}
+.sig:last-child{border-bottom:none}.sig-i{font-size:16px;flex-shrink:0;margin-top:1px}.sig-t{font-weight:700;margin-bottom:2px}.sig-d{font-size:12px;color:var(--text2);margin-top:2px}
+/* TABS */
+.vts{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:12px}
+.vt{padding:5px 11px;border-radius:var(--r);font-size:12px;border:1px solid var(--border);background:var(--bg2);color:var(--text2);cursor:pointer;font-weight:600}
+.vt.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.vtc{display:none}.vtc.on{display:block}
+/* METRICS */
+.mg{display:grid;grid-template-columns:repeat(auto-fit,minmax(75px,1fr));gap:6px;margin-bottom:12px}
+.met{background:var(--bg2);border-radius:var(--r);padding:9px 10px;text-align:center}
+.ml{font-size:10px;color:var(--text2);font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin-bottom:3px}
+.mv{font-size:20px;font-weight:900}
+/* INPUTS */
+input,select,textarea{background:var(--bg2);border:1px solid var(--border2);border-radius:var(--r);padding:8px 11px;font-size:13px;color:var(--text);width:100%;outline:none;font-family:inherit}
+input:focus,select:focus,textarea:focus{border-color:var(--blue)}
+button{background:var(--bg);border:1px solid var(--border2);border-radius:var(--r);padding:8px 14px;font-size:13px;color:var(--text);cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+button:hover{background:var(--bg2)}.btn-p{background:var(--blue);color:#fff;border-color:var(--blue)}.btn-p:hover{opacity:.9}
+.btn-r{background:var(--red-bg);color:var(--red);border-color:var(--red-b)}
+/* HISTORY */
+.hr{display:flex;align-items:center;gap:9px;padding:10px 6px;border-bottom:1px solid var(--border);cursor:pointer;border-radius:var(--r)}
+.hr:hover{background:var(--bg2)}.hr:last-child{border-bottom:none}
+.av{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex-shrink:0}
+/* TAGS */
+.tag{padding:4px 12px;border-radius:20px;font-size:12px;font-weight:700;cursor:pointer;border:1.5px solid transparent}
+.tag-t{background:var(--green-bg);color:var(--green);border-color:var(--green-b)}.tag-t.on{background:var(--green);color:#fff}
+.tag-c{background:var(--amber-bg);color:var(--amber);border-color:var(--amber-b)}.tag-c.on{background:var(--amber);color:#fff}
+.tag-n{background:var(--red-bg);color:var(--red);border-color:var(--red-b)}.tag-n.on{background:var(--red);color:#fff}
+/* MISC */
+.rchip{padding:4px 10px;border-radius:20px;font-size:11px;background:var(--bg);border:1px solid var(--border);cursor:pointer;display:inline-flex;align-items:center;gap:4px;font-weight:600}
+.brow{display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid var(--border);font-size:12px}.brow:last-child{border-bottom:none}
+.bwrap{width:80px;height:6px;background:var(--bg2);border-radius:4px;overflow:hidden;flex-shrink:0}
+.bfill{height:100%;border-radius:4px}
+.nri{display:flex;align-items:center;justify-content:space-between;padding:10px 13px;border-bottom:1px solid var(--border);cursor:pointer;font-size:13px;gap:8px}
+.nri:hover{background:var(--bg2)}.nri:last-child{border-bottom:none}
+.empty{text-align:center;padding:2.5rem 1rem;color:var(--text2)}
+.empty i{font-size:32px;display:block;margin-bottom:8px;opacity:.2}
+.acts{display:flex;gap:6px;flex-wrap:wrap;padding-top:10px;border-top:1px solid var(--border)}
+.fav{background:none;border:none;font-size:18px;cursor:pointer;padding:3px;color:var(--text3)}.fav.on{color:#f59e0b}
+.sbar{height:8px;background:var(--bg2);border-radius:4px;overflow:hidden;margin:5px 0}
+.sfill{height:100%;border-radius:4px}
+.note-area{width:100%;min-height:70px;resize:vertical;font-size:13px;padding:8px 11px;border:1px solid var(--border2);border-radius:var(--r);background:var(--bg2);color:var(--text);font-family:inherit}
+.spanel{display:none;position:fixed;top:50px;right:10px;z-index:200;background:var(--bg);border:1px solid var(--border);border-radius:var(--r2);padding:14px 16px;min-width:210px;box-shadow:0 8px 30px rgba(0,0,0,.12)}
+@media(max-width:580px){.main{padding:10px}.card{padding:12px 13px}.mg{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+
+<!-- SETUP SCREEN -->
+<div id="setup">
+<div class="scard">
+  <div style="text-align:center;margin-bottom:24px">
+    <div style="font-size:40px;margin-bottom:8px">🚛</div>
+    <div style="font-size:22px;font-weight:800;margin-bottom:4px">Carrier Vetting</div>
+    <div style="font-size:12px;color:var(--text2)">Top Deck Transportation</div>
+  </div>
+  <div style="font-size:13px;font-weight:700;margin-bottom:5px">FMCSA API Key</div>
+  <div style="font-size:12px;color:var(--text2);margin-bottom:10px">Get yours free at <a href="https://mobile.fmcsa.dot.gov/QCDevsite/home" target="_blank" style="color:var(--blue)">mobile.fmcsa.dot.gov</a> → Login.gov → My WebKeys</div>
+  <input type="text" id="s-key" placeholder="Paste your WebKey here..." style="margin-bottom:12px" onkeydown="if(event.key==='Enter')doSetup()">
+  <button class="btn-p" onclick="doSetup()" style="width:100%;justify-content:center;padding:12px;font-size:14px;font-weight:700"><i class="ti ti-arrow-right"></i> Get started</button>
+  <div id="s-err" style="font-size:12px;color:var(--red);margin-top:8px;display:none;padding:8px;background:var(--red-bg);border-radius:var(--r)"></div>
+  <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border);font-size:11px;color:var(--text2)">
+    <strong>Don't have a key yet?</strong> It's free. Go to mobile.fmcsa.dot.gov, sign in with Login.gov, go to My WebKeys, and generate a new key. Takes 2 minutes.
+  </div>
+</div>
+</div>
+
+<!-- APP -->
+<div id="app" style="display:none">
+<div class="hdr">
+  <div style="font-size:15px;font-weight:800">🚛 <span style="color:var(--blue)">Vetting</span></div>
+  <div style="font-size:11px;color:var(--text2);margin-left:4px">Top Deck</div>
+  <div class="hdr-r">
+    <a href="quoting.html" style="font-size:12px;padding:5px 10px;background:var(--blue-bg);color:var(--blue);border-radius:var(--r);border:1px solid var(--blue-b);text-decoration:none;display:flex;align-items:center;gap:4px"><i class="ti ti-currency-dollar"></i> Quoting</a>
+    <button onclick="toggleS()" style="font-size:12px;padding:5px 9px"><i class="ti ti-settings"></i></button>
+  </div>
+</div>
+
+<div id="spanel" class="spanel">
+  <div class="sec">Settings</div>
+  <div style="font-size:12px;font-weight:700;margin-bottom:5px">Update API Key</div>
+  <input type="text" id="set-key" style="margin-bottom:7px">
+  <button class="btn-p" onclick="updateKey()" style="width:100%;justify-content:center;font-size:12px;margin-bottom:10px"><i class="ti ti-check"></i> Update key</button>
+  <div style="border-top:1px solid var(--border);margin:8px 0"></div>
+  <div style="font-size:12px;font-weight:700;margin-bottom:5px">Re-vet interval</div>
+  <select id="rvdays" onchange="mS('rvdays',this.value)">
+    <option value="30">30 days</option><option value="60">60 days</option>
+    <option value="90" selected>90 days</option><option value="180">180 days</option>
+  </select>
+  <div style="border-top:1px solid var(--border);margin:10px 0"></div>
+  <button onclick="clearAll()" style="width:100%;justify-content:center;font-size:12px;color:var(--red)"><i class="ti ti-trash"></i> Clear all data</button>
+</div>
+
+<div class="nav">
+  <button class="nb on" data-p="lookup" onclick="gp('lookup',this)"><i class="ti ti-search"></i> Look up</button>
+  <button class="nb" data-p="history" onclick="gp('history',this)"><i class="ti ti-history"></i> History <span class="cnt" id="hc">0</span></button>
+  <button class="nb" data-p="monitor" onclick="gp('monitor',this)"><i class="ti ti-bell"></i> Monitor <span class="cnt" id="mc">0</span></button>
+  <button class="nb" data-p="blacklist" onclick="gp('blacklist',this)"><i class="ti ti-ban"></i> Blacklist <span class="cnt" id="blc">0</span></button>
+  <button class="nb" data-p="revet" onclick="gp('revet',this)"><i class="ti ti-clock"></i> Re-vet <span class="cnt" id="rvc">0</span></button>
+  <button class="nb" data-p="favs" onclick="gp('favs',this)"><i class="ti ti-star"></i> Favorites</button>
+</div>
+
+<div class="main">
+
+<!-- LOOKUP -->
+<div id="p-lookup" class="page on">
+  <div style="display:flex;gap:7px;margin-bottom:9px">
+    <select id="stype" onchange="updatePH()" style="width:100px;flex-shrink:0">
+      <option value="dot">DOT #</option>
+      <option value="mc">MC #</option>
+      <option value="name">Name</option>
+    </select>
+    <input type="text" id="snum" placeholder="Enter DOT number..." style="flex:1" onkeydown="if(event.key==='Enter')doLookup()" onpaste="onPaste(event)">
+    <button class="btn-p" onclick="doLookup()" style="flex-shrink:0"><i class="ti ti-search"></i></button>
+  </div>
+  <div id="recent-bar" style="display:none;margin-bottom:10px">
+    <div style="font-size:10px;font-weight:700;color:var(--text3);text-transform:uppercase;margin-bottom:5px">Recent</div>
+    <div id="recent-list" style="display:flex;gap:5px;flex-wrap:wrap"></div>
+  </div>
+  <div id="nres" style="display:none;background:var(--bg);border:1px solid var(--border);border-radius:var(--r2);margin-bottom:10px;overflow:hidden"><div id="nres-list"></div></div>
+  <div id="lload" style="display:none;text-align:center;padding:2.5rem;color:var(--text2)"><i class="ti ti-loader" style="font-size:26px;display:block;margin-bottom:8px"></i>Querying FMCSA...</div>
+  <div id="lerr" style="display:none;background:var(--red-bg);color:var(--red);border:1px solid var(--red-b);border-radius:var(--r);padding:10px 13px;font-size:13px;margin-bottom:10px"></div>
+  <div id="lres" style="display:none">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap">
+      <div id="lav" style="width:44px;height:44px;border-radius:50%;background:var(--blue-bg);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;color:var(--blue);flex-shrink:0"></div>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:18px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" id="lname"></div>
+        <div style="font-size:12px;color:var(--text2)" id="lsub"></div>
+      </div>
+      <div style="display:flex;gap:5px;align-items:center">
+        <button class="fav" id="fav-btn" onclick="toggleFav()"><i class="ti ti-star"></i></button>
+        <div id="lrbdg"></div>
+      </div>
+    </div>
+    <div id="lvrd"></div>
+    <div style="display:flex;gap:7px;margin-bottom:12px;flex-wrap:wrap;align-items:center">
+      <span style="font-size:12px;color:var(--text2);font-weight:600">My call:</span>
+      <button class="tag tag-t" id="tag-t" onclick="setTag('trusted')"><i class="ti ti-check"></i> Trusted</button>
+      <button class="tag tag-c" id="tag-c" onclick="setTag('caution')"><i class="ti ti-alert-triangle"></i> Caution</button>
+      <button class="tag tag-n" id="tag-n" onclick="setTag('never')"><i class="ti ti-ban"></i> Never again</button>
+    </div>
+    <div class="mg" id="lmet"></div>
+    <div class="vts">
+      <div class="vt on" onclick="vt('id',this)">Identity</div>
+      <div class="vt" onclick="vt('score',this)">Score</div>
+      <div class="vt" onclick="vt('data',this)">FMCSA</div>
+      <div class="vt" onclick="vt('csa',this)">CSA</div>
+      <div class="vt" onclick="vt('crash',this)">Crashes</div>
+      <div class="vt" onclick="vt('notes',this)">My notes</div>
+      <div class="vt" onclick="vt('onboard',this)">Onboarding</div>
+      <div class="vt" id="risk-tab" onclick="vt('risk',this)">⚠️ Risk</div>
+    </div>
+    <!-- IDENTITY -->
+    <div id="vt-id" class="vtc on">
+      <div id="tvrd" style="margin-bottom:10px"></div>
+      <div class="card">
+        <div class="sec">Cross-check carrier contact info</div>
+        <div style="display:flex;gap:7px;margin-bottom:6px;align-items:center;flex-wrap:wrap">
+          <span style="font-size:11px;color:var(--text2);width:55px;flex-shrink:0">Phone</span>
+          <input type="text" id="vph" placeholder="What they gave you...">
+          <button onclick="doCC()" style="font-size:12px;padding:6px 11px;flex-shrink:0">Check</button>
+        </div>
+        <div style="display:flex;gap:7px;margin-bottom:6px;align-items:center;flex-wrap:wrap">
+          <span style="font-size:11px;color:var(--text2);width:55px;flex-shrink:0">Email</span>
+          <input type="text" id="vem" placeholder="Their email...">
+        </div>
+        <div style="display:flex;gap:7px;align-items:center;flex-wrap:wrap">
+          <span style="font-size:11px;color:var(--text2);width:55px;flex-shrink:0">Address</span>
+          <input type="text" id="vad" placeholder="Their address...">
+        </div>
+        <div id="ccout" style="display:none;margin-top:9px;background:var(--bg2);border-radius:var(--r);padding:9px 11px"></div>
+        <div id="fref" style="margin-top:9px;padding-top:9px;border-top:1px solid var(--border);font-size:12px;color:var(--text2)"></div>
+      </div>
+      <div class="card"><div class="sec">Identity signals</div><div id="dsigs"></div></div>
+      <div class="card"><div class="sec">Address & contact</div><div id="asigs"></div></div>
+      <div class="card">
+        <div class="sec">Known fraud patterns</div>
+        <div id="fpats"></div>
+        <div style="margin-top:10px;padding-top:9px;border-top:1px solid var(--border);font-size:12px;color:var(--text2)">Fraud hotline: <a href="tel:18008325660" style="color:var(--blue)">1-800-832-5660</a></div>
+      </div>
+    </div>
+    <!-- SCORE -->
+    <div id="vt-score" class="vtc">
+      <div class="card">
+        <div class="sec">Trust score</div>
+        <div style="display:flex;align-items:center;gap:14px;margin-bottom:4px">
+          <div><div id="tsn" style="font-size:50px;font-weight:900;line-height:1"></div><div style="font-size:11px;color:var(--text2)">/ 100</div></div>
+          <div style="flex:1"><div id="tsl" style="font-size:14px;font-weight:800;margin-bottom:4px"></div><div class="sbar"><div class="sfill" id="tsf"></div></div><div style="font-size:11px;color:var(--text2)">13 FMCSA risk signals</div></div>
+        </div>
+      </div>
+      <div class="card"><div class="sec">Critical flags</div><div id="tc"></div></div>
+      <div class="card"><div class="sec">Warnings</div><div id="tw"></div></div>
+      <div class="card"><div class="sec">Passing</div><div id="tp"></div></div>
+    </div>
+    <!-- FMCSA -->
+    <div id="vt-data" class="vtc">
+      <div class="card"><div class="sec">Authority & identity</div><div id="fauth"></div></div>
+      <div class="card"><div class="sec">Insurance</div><div id="fins"></div></div>
+      <div class="card"><div class="sec">Operations</div><div id="fops"></div></div>
+    </div>
+    <!-- CSA -->
+    <div id="vt-csa" class="vtc">
+      <div class="card"><div class="sec">CSA BASIC scores</div><div style="font-size:11px;color:var(--text2);margin-bottom:10px">Threshold: 65% — Unsafe/HOS/Crash &nbsp;·&nbsp; 80% — Maintenance/Fitness/Substance</div><div id="basicsl"><div class="empty" style="padding:.8rem"><p>No CSA data.</p></div></div></div>
+    </div>
+    <!-- CRASHES -->
+    <div id="vt-crash" class="vtc">
+      <div class="card"><div class="sec">Crash summary (24 months)</div><div id="crashl"></div></div>
+      <div class="card"><div class="sec">Out-of-service rates</div><div id="oosl"></div></div>
+      <div class="card"><div class="sec">New entrant risk</div><div id="nesigs"></div></div>
+    </div>
+    <!-- NOTES -->
+    <div id="vt-notes" class="vtc">
+      <div class="card">
+        <div class="sec">My notes on this carrier</div>
+        <textarea class="note-area" id="mynote" placeholder="Your experience, red flags, good lanes, drivers..."></textarea>
+        <div style="display:flex;gap:7px;margin-top:9px;align-items:center">
+          <button onclick="saveNote()" class="btn-p" style="font-size:12px"><i class="ti ti-check"></i> Save</button>
+          <div id="nsaved" style="font-size:12px;color:var(--green);display:none"><i class="ti ti-check"></i> Saved</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="sec">Quoting tool</div>
+        <a id="open-quote" href="quoting.html" style="color:var(--blue);font-weight:600;text-decoration:none;font-size:13px"><i class="ti ti-currency-dollar"></i> Open quoting tool with this carrier</a>
+      </div>
+    </div>
+    <!-- RISK & COMPLAINTS -->
+    <div id="vt-risk" class="vtc">
+      <div id="risk-summary" style="margin-bottom:10px"></div>
+      <div class="card">
+        <div class="sec">🔍 Check these databases now</div>
+        <div style="font-size:12px;color:var(--text2);margin-bottom:10px">Most reliable free sources in the industry. Each opens the carrier's exact profile.</div>
+        <div id="risk-links"></div>
+      </div>
+      <div class="card">
+        <div class="sec">🌐 Web search — complaints &amp; fraud reports</div>
+        <div style="font-size:12px;color:var(--text2);margin-bottom:10px">Search for complaints, double brokering incidents, and fraud reports on this carrier.</div>
+        <div id="risk-search-btns" style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px"></div>
+      </div>
+      <div class="card">
+        <div class="sec">📊 Risk signals from FMCSA data</div>
+        <div id="risk-fmcsa-factors"></div>
+      </div>
+      <div class="card">
+        <div class="sec">🚨 What to watch for</div>
+        <div id="risk-watchlist"></div>
+        <div style="margin-top:10px;padding-top:9px;border-top:1px solid var(--border);font-size:12px;color:var(--text2)">
+          Report fraud: <a href="https://nccdb.fmcsa.dot.gov" target="_blank" style="color:var(--blue)">FMCSA NCCDB</a> &nbsp;·&nbsp;
+          <a href="https://www.oig.dot.gov/hotline" target="_blank" style="color:var(--blue)">DOT Inspector General</a> &nbsp;·&nbsp;
+          Hotline: <a href="tel:18008325660" style="color:var(--blue)">1-800-832-5660</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="sec">My risk notes</div>
+        <textarea class="note-area" id="risk-note" placeholder="Double brokering incidents, payment issues, abandoned loads, personal experiences..."></textarea>
+        <div style="display:flex;gap:7px;margin-top:8px;align-items:center">
+          <button onclick="saveRiskNote()" class="btn-p" style="font-size:12px"><i class="ti ti-check"></i> Save</button>
+          <div id="risk-note-saved" style="font-size:12px;color:var(--green);display:none"><i class="ti ti-check"></i> Saved</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ONBOARDING -->
+    <div id="vt-onboard" class="vtc">
+      <div class="card">
+        <div class="sec">Carrier onboarding checklist</div>
+        <div style="font-size:12px;color:var(--text2);margin-bottom:12px">Check off documents as received. All required before first load.</div>
+        <div id="ob-list"></div>
+        <div style="display:flex;gap:7px;margin-top:12px;flex-wrap:wrap">
+          <button onclick="genObPackage()" class="btn-p" style="font-size:12px"><i class="ti ti-file-text"></i> Generate email request</button>
+          <button onclick="resetOb()" style="font-size:12px;color:var(--text2)"><i class="ti ti-refresh"></i> Reset</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="sec">Agreement notes</div>
+        <textarea class="note-area" id="ob-notes" placeholder="Payment terms, agreed lanes, special requirements..."></textarea>
+        <div style="display:flex;gap:7px;margin-top:8px;align-items:center">
+          <button onclick="saveObNotes()" class="btn-p" style="font-size:12px"><i class="ti ti-check"></i> Save</button>
+          <div id="ob-saved" style="font-size:12px;color:var(--green);display:none"><i class="ti ti-check"></i> Saved</div>
+        </div>
+      </div>
+      <div id="ob-preview" style="display:none" class="card">
+        <div class="sec">Email request — copy and send</div>
+        <div id="ob-preview-content" style="font-size:12px;line-height:1.7;white-space:pre-wrap;background:var(--bg2);border-radius:var(--r);padding:12px;font-family:monospace"></div>
+        <div style="display:flex;gap:7px;margin-top:10px">
+          <button onclick="copyOb()" class="btn-p" style="font-size:12px"><i class="ti ti-copy"></i> Copy to email</button>
+          <button onclick="document.getElementById('ob-preview').style.display='none'" style="font-size:12px">Close</button>
+        </div>
+      </div>
+    </div>
+    <div class="acts">
+      <button onclick="addMon()" style="font-size:12px"><i class="ti ti-bell"></i> Monitor</button>
+      <button onclick="addBL()" style="font-size:12px;color:var(--red)"><i class="ti ti-ban"></i> Blacklist</button>
+      <button onclick="copySummary()" style="font-size:12px"><i class="ti ti-copy"></i> Copy</button>
+      <button onclick="printReport()" style="font-size:12px"><i class="ti ti-printer"></i> Print</button>
+      <a id="lsafer" href="#" target="_blank" style="text-decoration:none"><button style="font-size:12px"><i class="ti ti-external-link"></i> FMCSA site</button></a>
+    </div>
+  </div>
+</div>
+
+<!-- HISTORY -->
+<div id="p-history" class="page">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;flex-wrap:wrap;gap:7px">
+    <div style="font-size:17px;font-weight:800">History</div>
+    <div style="display:flex;gap:6px"><input type="text" id="hsrch" placeholder="Search..." style="width:130px" oninput="rHist()"><button onclick="clrH()" style="font-size:12px;color:var(--text2)">Clear</button></div>
+  </div>
+  <div id="histl"><div class="empty"><i class="ti ti-history"></i><p>No lookups yet.</p></div></div>
+</div>
+
+<!-- MONITOR -->
+<div id="p-monitor" class="page">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;flex-wrap:wrap;gap:7px">
+    <div style="font-size:17px;font-weight:800">Monitored carriers</div>
+    <button class="btn-p" onclick="recheckAll()" style="font-size:12px"><i class="ti ti-refresh"></i> Re-check all</button>
+  </div>
+  <div style="font-size:12px;color:var(--text2);margin-bottom:12px">Flags changes to phone, address, insurance, or authority since last check.</div>
+  <div id="mon-alerts"></div>
+  <div id="monl"><div class="empty"><i class="ti ti-bell"></i><p>No carriers monitored yet.</p></div></div>
+</div>
+
+<!-- BLACKLIST -->
+<div id="p-blacklist" class="page">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;flex-wrap:wrap;gap:7px">
+    <div style="font-size:17px;font-weight:800">Blacklist</div>
+    <button class="btn-p" onclick="showBLF()" style="font-size:12px"><i class="ti ti-plus"></i> Add</button>
+  </div>
+  <div id="blf" style="display:none" class="card">
+    <div class="sec">Add to blacklist</div>
+    <div style="display:flex;gap:7px;margin-bottom:7px;flex-wrap:wrap">
+      <input type="text" id="bl-dot" placeholder="DOT or MC #" style="flex:1">
+      <input type="text" id="bl-name" placeholder="Company name" style="flex:1">
+    </div>
+    <input type="text" id="bl-reason" placeholder="Reason (required)" style="margin-bottom:9px">
+    <div style="display:flex;gap:7px">
+      <button class="btn-r" onclick="saveBL()"><i class="ti ti-ban"></i> Add</button>
+      <button onclick="document.getElementById('blf').style.display='none'">Cancel</button>
+    </div>
+  </div>
+  <div class="card" style="margin-bottom:10px">
+    <div class="sec">Bulk import</div>
+    <textarea id="bl-bulk" placeholder="Paste DOT/MC numbers one per line..." style="height:65px;resize:vertical;font-size:12px;margin-bottom:7px"></textarea>
+    <button onclick="bulkBL()" style="font-size:12px"><i class="ti ti-upload"></i> Import</button>
+  </div>
+  <div id="bll"><div class="empty"><i class="ti ti-ban"></i><p>Blacklist is empty.</p></div></div>
+</div>
+
+<!-- RE-VET -->
+<div id="p-revet" class="page">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;flex-wrap:wrap;gap:7px">
+    <div style="font-size:17px;font-weight:800">Re-vet reminders</div>
+    <select id="rvdays2" onchange="saveRVD()" style="width:auto"><option value="30">30 days</option><option value="60">60 days</option><option value="90" selected>90 days</option><option value="180">180 days</option></select>
+  </div>
+  <div style="font-size:12px;color:var(--text2);margin-bottom:12px">Tag a carrier as Trusted to auto-schedule re-vetting.</div>
+  <div id="rvetl"><div class="empty"><i class="ti ti-clock"></i><p>No carriers scheduled yet.</p></div></div>
+</div>
+
+<!-- FAVORITES -->
+<div id="p-favs" class="page">
+  <div style="font-size:17px;font-weight:800;margin-bottom:12px">Favorites</div>
+  <div id="favl"><div class="empty"><i class="ti ti-star"></i><p>No favorites yet. Tap ⭐ on any carrier.</p></div></div>
+</div>
+
+</div><!-- end .main -->
+</div><!-- end #app -->
+
+<script>
+// ── STORAGE — uses sessionStorage as primary, localStorage as backup ──
+// This ensures it works even when localStorage is restricted
+const P='cvt_';
+function mS(k,v){
+  const val=JSON.stringify(v);
+  try{localStorage.setItem(P+k,val)}catch(e){}
+  try{sessionStorage.setItem(P+k,val)}catch(e){}
+}
+function mG(k){
+  try{const v=localStorage.getItem(P+k);if(v)return JSON.parse(v)}catch(e){}
+  try{const v=sessionStorage.getItem(P+k);if(v)return JSON.parse(v)}catch(e){}
+  return null;
+}
+function mD(k){
+  try{localStorage.removeItem(P+k)}catch(e){}
+  try{sessionStorage.removeItem(P+k)}catch(e){}
+}
+function mK(pre){
+  const r=new Set();
+  const check=store=>{try{for(let i=0;i<store.length;i++){const k=store.key(i);if(k&&k.startsWith(P+pre))r.add(k.slice(P.length))}}catch(e){}};
+  check(localStorage);check(sessionStorage);
+  return[...r];
+}
+
+// ── API KEY — stored in memory + storage ──
+let AK='';
+
+// ── STATE ──
+let CC=null,CD=null,CJ={};
+let myH=[],myM=[];
+
+// ── HELPERS ──
+const vvr=(v,f='—')=>(v!=null&&v!==''&&v!==undefined)?v:f;
+const fr=(l,v)=>`<div class="fr"><span class="fl">${l}</span><span class="fv">${v}</span></div>`;
+const bdg=(t,c)=>`<span class="bdg b${c}">${t}</span>`;
+const sig=(ic,co,ti,de,ba='')=>`<div class="sig"><i class="${ic} sig-i" style="color:${co}"></i><div><div class="sig-t">${ti}${ba?' '+ba:''}</div>${de?`<div class="sig-d">${de}</div>`:''}</div></div>`;
+const ini=n=>(n||'?').split(' ').slice(0,2).map(w=>w[0]||'').join('').toUpperCase()||'??';
+const sco=s=>s>=75?'var(--green)':s>=50?'var(--amber)':'var(--red)';
+const slbl=s=>s>=80?'Trusted':s>=65?'Low risk':s>=50?'Moderate risk':s>=35?'High risk':'Do not use';
+
+// ── INIT ──
+function init(){
+  const k=mG('apikey');
+  if(k){
+    AK=k;
+    document.getElementById('setup').style.display='none';
+    document.getElementById('app').style.display='block';
+    document.getElementById('set-key').value='••••'+k.slice(-4);
+    const h=mG('history');if(h)myH=h;
+    const m=mG('monitor');if(m)myM=m;
+    const d=mG('rvdays')||'90';
+    document.getElementById('rvdays').value=d;
+    document.getElementById('rvdays2').value=d;
+    rCounts();renderRecent();
+  }
+  // setup screen is already visible by default (not hidden in HTML)
+}
+
+function doSetup(){
+  const k=document.getElementById('s-key').value.trim();
+  const err=document.getElementById('s-err');
+  err.style.display='none';
+  if(!k){err.textContent='Please enter your API key first.';err.style.display='block';return}
+  if(k.length<8){err.textContent='That key looks too short. Check and try again.';err.style.display='block';return}
+  AK=k;
+  mS('apikey',k);
+  document.getElementById('setup').style.display='none';
+  document.getElementById('app').style.display='block';
+  document.getElementById('set-key').value='••••'+k.slice(-4);
+  rCounts();renderRecent();
+}
+
+function updateKey(){const v=document.getElementById('set-key').value.trim();if(!v)return;AK=v;mS('apikey',v);toggleS();alert('API key updated.')}
+function toggleS(){const p=document.getElementById('spanel');p.style.display=p.style.display==='none'||!p.style.display?'block':'none'}
+function saveRVD(){const d=document.getElementById('rvdays2').value;mS('rvdays',d);document.getElementById('rvdays').value=d}
+function clearAll(){if(!confirm('Clear ALL data? This cannot be undone.'))return;mK('').forEach(k=>mD(k));try{const keys=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith(P))keys.push(k)}keys.forEach(k=>localStorage.removeItem(k))}catch(e){}location.reload()}
+
+// ── NAVIGATION ──
+function gp(name,el){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.nb').forEach(b=>b.classList.remove('on'));
+  document.getElementById('p-'+name).classList.add('on');
+  if(el)el.classList.add('on');
+  document.getElementById('spanel').style.display='none';
+  if(name==='history')rHist();
+  if(name==='monitor')rMon();
+  if(name==='blacklist')rBL();
+  if(name==='revet')rRevet();
+  if(name==='favs')rFavs();
+}
+
+function vt(name,el){
+  document.querySelectorAll('.vtc').forEach(t=>t.classList.remove('on'));
+  document.querySelectorAll('.vt').forEach(t=>t.classList.remove('on'));
+  document.getElementById('vt-'+name).classList.add('on');
+  el.classList.add('on');
+  if(name==='notes')loadNotes();
+  if(name==='onboard')loadObTab();
+  if(name==='risk')loadRiskTab();
+}
+
+// ── COUNTS ──
+function rCounts(){
+  document.getElementById('hc').textContent=myH.length;
+  document.getElementById('mc').textContent=myM.length;
+  let bl=0,rv=0,rvd=0;const today=new Date();
+  mK('bl:').forEach(()=>bl++);
+  mK('rv:').forEach(k=>{rv++;try{const v=mG(k);if(v?.due&&new Date(v.due)<=today)rvd++}catch{}});
+  document.getElementById('blc').textContent=bl;
+  document.getElementById('rvc').textContent=rvd>0?rvd:rv;
+  if(rvd>0)document.getElementById('rvc').style.background='#dc2626';
+}
+
+// ── SEARCH ──
+function updatePH(){const t=document.getElementById('stype').value;document.getElementById('snum').placeholder=t==='dot'?'Enter DOT number...':t==='mc'?'Enter MC number...':'Type company name...';document.getElementById('nres').style.display='none'}
+
+function onPaste(e){
+  setTimeout(()=>{
+    const v=document.getElementById('snum').value;
+    if(v.length>12){
+      const dm=v.match(/(?:DOT|USDOT)[#\s:]*([0-9]{6,8})/i);
+      const mm=v.match(/(?:MC)[#\s:]*([0-9]{5,8})/i);
+      if(dm){document.getElementById('stype').value='dot';document.getElementById('snum').value=dm[1];updatePH()}
+      else if(mm){document.getElementById('stype').value='mc';document.getElementById('snum').value=mm[1];updatePH()}
+    }
+  },10)
+}
+
+async function fetchR(url,retries=3){
+  for(let i=0;i<retries;i++){
+    try{const r=await fetch(url);if(r.ok||r.status===404)return r;await new Promise(res=>setTimeout(res,700*(i+1)))}
+    catch(e){if(i===retries-1)throw e;await new Promise(res=>setTimeout(res,700*(i+1)))}
+  }
+}
+
+async function searchByName(name){
+  if(!AK){showE('Enter your FMCSA API key first.');return}
+  document.getElementById('lres').style.display='none';document.getElementById('lerr').style.display='none';document.getElementById('nres').style.display='none';document.getElementById('lload').style.display='block';
+  try{
+    const r=await fetchR(`https://mobile.fmcsa.dot.gov/qc/services/carriers/name/${encodeURIComponent(name.trim().toLowerCase())}?webKey=${AK}&start=0&size=50`);
+    const d=await r.json();document.getElementById('lload').style.display='none';
+    if(typeof d?.content==='string'){showE(d.content.includes('ey')?'API key error — check your key.':'No carriers found for "'+name+'". Try a shorter name.');return}
+    let list=[];const c=d?.content?.Carrier;
+    if(Array.isArray(c))list=c;else if(c&&typeof c==='object')list=[c];
+    if(!list.length){showE('No carriers found for "'+name+'". Try fewer words.');return}
+    document.getElementById('nres-list').innerHTML=
+      `<div style="padding:7px 12px;font-size:11px;color:var(--text2);background:var(--bg2);border-bottom:1px solid var(--border)">${list.length} result${list.length!==1?'s':''} — tap to vet</div>`+
+      list.map(c=>{
+        const dot=c.dotNumber||c.DOTNumber||'';const n=c.legalName||c.dbaName||'';
+        if(!dot||!n)return'';
+        const ok=c.allowedToOperate==='Y';const sn=n.replace(/'/g,"&#39;").replace(/"/g,"&quot;");
+        return`<div class="nri" onclick="pickC('${dot}','${sn}')">
+          <div style="flex:1;min-width:0"><div style="font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${n}</div>
+          <div style="font-size:11px;color:var(--text2)">DOT# ${dot} ${c.phyCity?'· '+c.phyCity+', '+c.phyState:''}</div></div>
+          <span style="font-size:11px;padding:2px 8px;border-radius:20px;font-weight:700;flex-shrink:0;background:${ok?'var(--green-bg)':'var(--red-bg)'};color:${ok?'var(--green)':'var(--red)'}">${ok?'Active':'Inactive'}</span>
+        </div>`;
+      }).filter(Boolean).join('');
+    document.getElementById('nres').style.display='block';
+  }catch(e){document.getElementById('lload').style.display='none';showE('Search failed: '+(e.message||'unknown error'))}
+}
+
+function pickC(dot,name){document.getElementById('nres').style.display='none';document.getElementById('stype').value='dot';document.getElementById('snum').value=dot;updatePH();doLookup()}
+
+async function doLookup(){
+  const raw=document.getElementById('snum').value.trim();
+  const type=document.getElementById('stype').value;
+  if(type==='name'){if(!raw){showE('Enter a company name.');return}return searchByName(raw)}
+  const num=raw.replace(/[^0-9]/g,'');
+  if(!num){showE('Enter a number.');return}
+  if(!AK){showE('No API key found. Please reload the page and enter your key.');return}
+  document.getElementById('lres').style.display='none';document.getElementById('lerr').style.display='none';document.getElementById('nres').style.display='none';document.getElementById('lload').style.display='block';
+  try{
+    let dn=num;
+    if(type==='mc'){
+      let ok=false;
+      try{const r=await fetchR(`https://mobile.fmcsa.dot.gov/qc/services/carriers/docket-number/${num}?webKey=${AK}`);const d=await r.json();const content=d?.content?.Carrier||d?.content;const items=Array.isArray(content)?content:(content?[content]:[]);for(const item of items){const dot=item?.dotNumber||item?.DOTNumber;if(dot){dn=String(dot);ok=true;break}}}catch{}
+      if(!ok)throw new Error(`MC #${num} not found. Try the DOT number instead.`);
+    }
+    const blEntry=mG('bl:'+dn);
+    if(blEntry){document.getElementById('lload').style.display='none';showE(`⛔ BLACKLISTED: ${blEntry.name||dn} — ${blEntry.reason}`);return}
+    const[sR,bR,aR,oR]=await Promise.all([
+      fetchR(`https://mobile.fmcsa.dot.gov/qc/services/carriers/${dn}?webKey=${AK}`),
+      fetchR(`https://mobile.fmcsa.dot.gov/qc/services/carriers/${dn}/basics?webKey=${AK}`),
+      fetchR(`https://mobile.fmcsa.dot.gov/qc/services/carriers/${dn}/authority?webKey=${AK}`),
+      fetchR(`https://mobile.fmcsa.dot.gov/qc/services/carriers/${dn}/oos?webKey=${AK}`)
+    ]);
+    const snap=await sR.json(),bJ=await bR.json(),aJ=await aR.json(),oJ=await oR.json();
+    const c=snap?.content?.carrier||snap?.content;
+    if(!c||!c.legalName)throw new Error('Carrier not found. Check the number and try again.');
+    // Change detection for monitored carriers
+    const mon=myM.find(m=>m.dotNum===dn);
+    if(mon?.c){const old=mon.c,chg=[];if(old.telephone!==c.telephone)chg.push('Phone changed: '+old.telephone+' → '+c.telephone);if(old.phyStreet!==c.phyStreet)chg.push('Address changed');if(old.bipdInsuranceOnFile!==c.bipdInsuranceOnFile)chg.push('Insurance changed');if(old.allowedToOperate!==c.allowedToOperate)chg.push('Authority changed: '+old.allowedToOperate+' → '+c.allowedToOperate);if(chg.length){const al=document.getElementById('mon-alerts');al.innerHTML=`<div style="background:var(--red-bg);border:1px solid var(--red-b);border-radius:var(--r2);padding:12px;margin-bottom:10px"><div style="font-weight:800;font-size:13px;margin-bottom:6px">⚠️ Changes on ${c.legalName}</div>${chg.map(ch=>`<div style="font-size:12px;margin-bottom:2px">→ ${ch}</div>`).join('')}</div>`+al.innerHTML}mon.c=c;mS('monitor',myM)}
+    // Save to history
+    const{score}=cTrust(c,aJ,oJ);
+    const idx=myH.findIndex(h=>h.dotNum===dn);
+    const entry={c,dotNum:dn,score,ts:new Date().toLocaleString(),bJ,aJ,oJ};
+    if(idx>=0)myH[idx]=entry;else myH.unshift(entry);
+    if(myH.length>100)myH=myH.slice(0,100);
+    mS('history',myH);document.getElementById('hc').textContent=myH.length;
+    document.getElementById('lload').style.display='none';
+    renderAll(c,dn,bJ,aJ,oJ);renderRecent();
+  }catch(e){document.getElementById('lload').style.display='none';showE(e.message||'Lookup failed. Check your API key and try again.')}
+}
+
+function showE(m){const el=document.getElementById('lerr');el.innerHTML=m;el.style.display='block';document.getElementById('lload').style.display='none'}
+
+// ── TRUST SCORE ──
+function cTrust(c,aJ,oJ){
+  let score=100;const flags=[],warns=[],passes=[];
+  const rU=(c.safetyRating||'').toUpperCase();
+  if(rU.includes('UNSATISFACTORY')){score-=40;flags.push({t:'Unsatisfactory safety rating',d:'FMCSA rated this carrier as unsafe.'})}
+  else if(rU.includes('CONDITIONAL')){score-=20;warns.push({t:'Conditional safety rating',d:'Open safety issues on record.'})}
+  else passes.push({t:rU.includes('SATISFACTORY')?'Satisfactory safety rating':'No formal rating'});
+  if(c.allowedToOperate==='N'){score-=35;flags.push({t:'NOT allowed to operate',d:'FMCSA has restricted this carrier. Do not use.'})}
+  else passes.push({t:'Allowed to operate'});
+  if(c.bipdInsuranceOnFile!=='Y'){score-=25;flags.push({t:'No insurance on file',d:'BIPD liability insurance not confirmed.'})}
+  else passes.push({t:'Insurance on file'});
+  const aC=aJ?.content?.Carrier||aJ?.content||{};const aL=Array.isArray(aC)?aC:[aC];
+  const pA=aL.some(a=>a.commonAuthorityStatus==='A'||a.propertyAuthorityStatus==='A');
+  const bA=aL.some(a=>a.brokerAuthorityStatus==='A');
+  if(!pA){score-=15;warns.push({t:'No active property authority',d:'No valid for-hire property authority.'})}else passes.push({t:'Active property authority'});
+  if(bA)warns.push({t:'Also holds broker authority',d:'Verify they are hauling your load, not re-brokering.'});
+  const cr=parseInt(c.crashTotal)||0,un=Math.max(1,parseInt(c.totalPowerUnits)||1);
+  if(cr>0&&cr/un>0.5){score-=15;warns.push({t:`High crash rate — ${cr} crashes`,d:`${cr} crashes for ${un} units in 24 months.`})}
+  else if(cr===0)passes.push({t:'Zero crashes in 24 months'});
+  const md=c.mcs150Date||'',my=parseInt(md.split('/').pop())||0,yr=new Date().getFullYear();
+  if(my>0&&(yr-my)>2){score-=10;warns.push({t:'MCS-150 overdue',d:`Last filed ${md} — ${yr-my} years ago.`})}
+  else if(my>0)passes.push({t:'MCS-150 current'});
+  const oC=oJ?.content?.Carrier||oJ?.content||{};
+  if(parseFloat(oC.oosVehicle)>23.2){score-=10;warns.push({t:'High vehicle OOS rate',d:`${oC.oosVehicle}% vs 23.2% national avg.`})}
+  if(parseFloat(oC.oosDriver)>6.4){score-=10;warns.push({t:'High driver OOS rate',d:`${oC.oosDriver}% vs 6.4% national avg.`})}
+  if(parseInt(c.totalPowerUnits)===0){score-=10;warns.push({t:'Zero power units reported',d:'No trucks on file — possible shell entity.'})}
+  return{score:Math.max(0,Math.min(100,Math.round(score))),flags,warns,passes}
+}
+
+// ── RENDER ──
+function renderAll(c,dotNum,bJ,aJ,oJ){
+  CC=c;CD=dotNum;CJ={bJ,aJ,oJ};
+  const name=c.legalName||'Unknown';
+  document.getElementById('lname').textContent=name;
+  document.getElementById('lsub').textContent=`DOT# ${dotNum}${c.mcMxFFNumbers?' · MC# '+c.mcMxFFNumbers:''}${c.dbaName?' · DBA: '+c.dbaName:''}`;
+  document.getElementById('lav').textContent=ini(name);
+  const rU=(c.safetyRating||'').toUpperCase();
+  document.getElementById('lrbdg').innerHTML=rU.includes('UNSATISFACTORY')?bdg('✗ Unsatisfactory','r'):rU.includes('CONDITIONAL')?bdg('⚠ Conditional','a'):rU.includes('SATISFACTORY')?bdg('✓ Satisfactory','g'):bdg('Not rated','gr');
+  const isFav=!!mG('fav:'+dotNum);const fb=document.getElementById('fav-btn');
+  fb.innerHTML=`<i class="ti ti-star${isFav?'-filled':''}"></i>`;fb.className=`fav${isFav?' on':''}`;
+  const myTag=mG('tag:'+dotNum);
+  ['t','c','n'].forEach(t=>{const el=document.getElementById('tag-'+t);if(el)el.className=`tag tag-${t}${myTag==={t:'trusted',c:'caution',n:'never'}[t]?' on':''}`});
+  const{score,flags,warns,passes}=cTrust(c,aJ,oJ);
+  const sc=sco(score);
+  let vClass='vrd-pass',vIcon='✅',vTitle='GOOD TO USE',vSub='Passes all critical checks.';
+  if(score<35||rU.includes('UNSATISFACTORY')||c.allowedToOperate==='N'){vClass='vrd-fail';vIcon='🚫';vTitle='DO NOT USE';vSub='Critical disqualifiers found.'}
+  else if(score<55||flags.length>0){vClass='vrd-warn';vIcon='⚠️';vTitle='USE WITH CAUTION';vSub=`${flags.length+warns.length} concern(s) found. Investigate before booking.`}
+  document.getElementById('lvrd').innerHTML=`<div class="vrd ${vClass}"><div class="vrd-icon">${vIcon}</div><div><div class="vrd-title" style="color:${vClass==='vrd-fail'?'var(--red)':vClass==='vrd-warn'?'var(--amber)':'var(--green)'}">${vTitle}</div><div class="vrd-sub">${vSub}</div></div></div>`;
+  const cr=parseInt(c.crashTotal)||0;
+  document.getElementById('lmet').innerHTML=`<div class="met"><div class="ml">Score</div><div class="mv" style="color:${sc}">${score}</div></div><div class="met"><div class="ml">Units</div><div class="mv">${parseInt(c.totalPowerUnits)||0}</div></div><div class="met"><div class="ml">Crashes</div><div class="mv" style="color:${cr>0?'var(--red)':'var(--text)'}">${cr}</div></div><div class="met"><div class="ml">Insurance</div><div class="mv" style="font-size:16px;padding-top:3px">${c.bipdInsuranceOnFile==='Y'?'<span style="color:var(--green)">✓</span>':'<span style="color:var(--red)">✗</span>'}</div></div>`;
+  document.getElementById('tsn').textContent=score;document.getElementById('tsn').style.color=sc;
+  document.getElementById('tsl').textContent=slbl(score);document.getElementById('tsl').style.color=sc;
+  document.getElementById('tsf').style.width=score+'%';document.getElementById('tsf').style.background=sc;
+  document.getElementById('tc').innerHTML=flags.length?flags.map(f=>sig('ti ti-x','var(--red)',f.t,f.d,bdg('Critical','r'))).join(''):'<div style="font-size:13px;color:var(--text2);padding:7px 0">✅ No critical flags.</div>';
+  document.getElementById('tw').innerHTML=warns.length?warns.map(w=>sig('ti ti-alert-triangle','var(--amber)',w.t,w.d,bdg('Warning','a'))).join(''):'<div style="font-size:13px;color:var(--text2);padding:7px 0">✅ No warnings.</div>';
+  document.getElementById('tp').innerHTML=passes.map(p=>sig('ti ti-check','var(--green)',p.t,'',bdg('Pass','g'))).join('');
+  const email=vvr(c.email||c.emailAddress,'—'),phone=vvr(c.telephone,'—');
+  const addr=`${vvr(c.phyStreet,'—')}, ${vvr(c.phyCity,'')} ${vvr(c.phyState,'')}`;
+  const md=c.mcs150Date||'—',my2=parseInt(md.split('/').pop())||0,yr2=new Date().getFullYear(),ma=my2>0?yr2-my2:null;
+  const fp=['gmail.com','yahoo.com','hotmail.com','outlook.com','aol.com','icloud.com','live.com'];
+  const dom=(email.split('@')[1]||'').toLowerCase(),isFree=fp.includes(dom);
+  let tr=0;if(isFree)tr+=30;if(ma===0)tr+=25;if(/p\.?o\.?\s*box/i.test(addr))tr+=25;if(phone==='—')tr+=15;
+  let tvClass='vrd-pass',tvIcon='🛡️',tvTitle='No identity theft signals',tvSub='Contact info looks consistent with FMCSA records.';
+  if(tr>=50){tvClass='vrd-fail';tvIcon='🚨';tvTitle='HIGH identity theft risk';tvSub='Multiple fraud signals. Verify independently BEFORE booking.'}
+  else if(tr>=20){tvClass='vrd-warn';tvIcon='⚠️';tvTitle='Some identity risk signals';tvSub='Cross-check contact info before booking.'}
+  document.getElementById('tvrd').innerHTML=`<div class="vrd ${tvClass}"><div class="vrd-icon">${tvIcon}</div><div><div class="vrd-title" style="font-size:15px;color:${tvClass==='vrd-fail'?'var(--red)':tvClass==='vrd-warn'?'var(--amber)':'var(--green)'}">${tvTitle}</div><div class="vrd-sub">${tvSub}</div></div></div>`;
+  document.getElementById('fref').innerHTML=`<strong>FMCSA on file:</strong> Phone: ${phone} · Email: ${email} · Address: ${addr}`;
+  document.getElementById('dsigs').innerHTML=sig('ti ti-mail','var(--blue)','Email',email==='—'?'No email on FMCSA':email,email==='—'?bdg('Missing','a'):bdg('On file','bb'))+(isFree?sig('ti ti-alert-triangle','var(--amber)','Free email — '+dom,'Free email accounts are easy to hijack.',bdg('Warning','a')):sig('ti ti-check','var(--green)','Business email',dom,bdg('OK','g')))+sig('ti ti-calendar','var(--blue)','MCS-150 filed',`${md}${ma!==null?' ('+ma+' yr'+(ma!==1?'s':'')+' ago)':''}`,ma===0?bdg('This year','a'):ma!==null&&ma<=2?bdg('Current','g'):ma!==null?bdg('Overdue','r'):bdg('Unknown','gr'));
+  document.getElementById('asigs').innerHTML=sig(/p\.?o\.?\s*box/i.test(addr)?'ti ti-alert-triangle':'ti ti-map-pin',/p\.?o\.?\s*box/i.test(addr)?'var(--amber)':'var(--green)','Address',addr,/p\.?o\.?\s*box/i.test(addr)?bdg('PO Box','a'):bdg('On file','g'))+(phone==='—'?sig('ti ti-alert-triangle','var(--amber)','No phone on FMCSA','Missing phone is a red flag.',bdg('Warning','a')):sig('ti ti-check','var(--green)','Phone on file',phone,bdg('OK','g')));
+  document.getElementById('fpats').innerHTML=[{i:'ti ti-user-x',c:'var(--red)',t:'Stolen DOT/PIN',d:'Fake FMCSA email steals PIN, changes contact info, redirects your loads.',b:bdg('Most common','r')},{i:'ti ti-arrows-exchange',c:'var(--red)',t:'Sold MC takeover',d:'Someone buys a clean dormant MC number.',b:bdg('Hard to catch','r')},{i:'ti ti-mail-forward',c:'var(--amber)',t:'Email hijacking',d:'Fraudster takes over Gmail/Yahoo, intercepts your confirmations.',b:bdg('Rising','a')},{i:'ti ti-phone-incoming',c:'var(--amber)',t:'Phone spoofing',d:'FMCSA number changed so calls go to fraudster.',b:bdg('Common','a')}].map(p=>sig(p.i,p.c,p.t,p.d,p.b)).join('');
+  const aC=aJ?.content?.Carrier||aJ?.content||{};const aL=Array.isArray(aC)?aC:[aC];
+  const pA=aL.some(a=>a.commonAuthorityStatus==='A'||a.propertyAuthorityStatus==='A');
+  const bA=aL.some(a=>a.brokerAuthorityStatus==='A');
+  document.getElementById('fauth').innerHTML=fr('Legal name',vvr(c.legalName))+fr('DOT #',`<a href="https://safer.fmcsa.dot.gov/query.asp?query_type=queryCarrierSnapshot&query_param=USDOT&query_string=${dotNum}" target="_blank" style="color:var(--blue)">${dotNum}</a>`)+fr('MC #',vvr(c.mcMxFFNumbers))+fr('Allowed to operate',c.allowedToOperate==='Y'?bdg('✓ Yes','g'):bdg('✗ NO','r'))+fr('Property authority',pA?bdg('Active','g'):bdg('None','gr'))+fr('Broker authority',bA?bdg('Active','a'):bdg('None','gr'))+fr('Phone',vvr(c.telephone))+fr('Address',`${vvr(c.phyStreet)}, ${vvr(c.phyCity)} ${vvr(c.phyState)}`)+fr('MCS-150',vvr(c.mcs150Date))+fr('Entity type',vvr(c.entityType));
+  document.getElementById('fins').innerHTML=fr('BIPD insurance',c.bipdInsuranceOnFile==='Y'?bdg('✓ Active','g'):bdg('✗ NOT on file','r'))+fr('Cargo insurance',c.cargoInsuranceOnFile==='Y'?bdg('Active','g'):bdg('No/unknown','gr'))+fr('Bond/surety',c.bondInsuranceOnFile==='Y'?bdg('Yes','g'):bdg('No','gr'));
+  document.getElementById('fops').innerHTML=fr('Operation type',vvr(c.carrierOperation))+fr('Power units',vvr(c.totalPowerUnits,'0'))+fr('Drivers',vvr(c.totalDrivers,'0'))+fr('State',vvr(c.phyState));
+  const bl2=bJ?.content?.Carrier||bJ?.content;const bll=Array.isArray(bl2)?bl2:(bl2?[bl2]:[]);const bm={};bll.forEach(bx=>{if(bx.basic&&bx.percentile!==undefined)bm[bx.basic]=bx.percentile});
+  if(Object.keys(bm).length){document.getElementById('basicsl').innerHTML=[{k:'UNSAFE_DRIVING',l:'Unsafe driving',t:65},{k:'HOS_COMPLIANCE',l:'Hours of service',t:65},{k:'CRASH_INDICATOR',l:'Crash indicator',t:65},{k:'VEHICLE_MAINT',l:'Vehicle maintenance',t:80},{k:'DRIVER_FITNESS',l:'Driver fitness',t:80},{k:'CONTROLLED_SUBS',l:'Controlled substance',t:80}].map(bx=>{const p=Math.round(bm[bx.k]||0),ov=p>=bx.t,col=ov?'#dc2626':p>=(bx.t*.85)?'#d97706':'#15803d';return`<div class="brow"><span style="flex:1">${bx.l}</span><div class="bwrap"><div class="bfill" style="width:${Math.min(p,100)}%;background:${col}"></div></div><span style="width:32px;text-align:right;font-size:12px;color:${ov?'var(--red)':'var(--text2)'}">${p>0?p+'%':'—'}</span>${ov?bdg('Over','r'):''}</div>`}).join('')}
+  document.getElementById('crashl').innerHTML=fr('Total crashes',`<span style="color:${cr>0?'var(--red)':'var(--text)'};font-weight:800">${vvr(c.crashTotal,'0')}</span>`)+fr('Fatal',vvr(c.fatalCrash,'0'))+fr('Injury',vvr(c.injCrash,'0'))+fr('Tow-away',vvr(c.towawayCrash,'0'))+fr('Inspections',vvr(c.inspTotal,'0'));
+  const oC2=oJ?.content?.Carrier||oJ?.content||{};
+  const obr=(l,r2,n)=>{const p2=parseFloat(r2)||0,ov2=p2>parseFloat(n),col=ov2?'#dc2626':'#15803d';return`<div class="brow"><span style="flex:1">${l}</span><div class="bwrap"><div class="bfill" style="width:${Math.min(p2,100)}%;background:${col}"></div></div><span style="font-size:12px;color:${ov2?'var(--red)':'var(--text2)'};width:36px;text-align:right">${p2>0?p2.toFixed(1)+'%':'—'}</span><span style="font-size:11px;color:var(--text2)"> avg ${n}%</span></div>`};
+  document.getElementById('oosl').innerHTML=obr('Vehicle OOS',oC2.oosVehicle,'23.2')+obr('Driver OOS',oC2.oosDriver,'6.4');
+  const ma2=my2>0?yr2-my2:null;const nes=[];
+  if(ma2===0)nes.push({s:'warn',t:'Brand new authority — this year',d:'No track record. Primary fraud vector.'});
+  else if(ma2===1)nes.push({s:'info',t:'Less than 2 years operating',d:'Limited history. Verify independently.'});
+  else if(ma2!==null&&ma2>=3)nes.push({s:'pass',t:`Established — ${ma2} years`,d:'Good operating history.'});
+  if(!nes.length)nes.push({s:'pass',t:'No new entrant risk signals',d:'Carrier age looks normal.'});
+  document.getElementById('nesigs').innerHTML=nes.map(s=>sig(s.s==='pass'?'ti ti-check':'ti ti-alert-triangle',s.s==='pass'?'var(--green)':'var(--amber)',s.t,s.d,s.s==='pass'?bdg('OK','g'):bdg('Warning','a'))).join('');
+  document.getElementById('lsafer').href=`https://safer.fmcsa.dot.gov/query.asp?query_type=queryCarrierSnapshot&query_param=USDOT&query_string=${dotNum}`;
+  vt('id',document.querySelector('.vt'));
+  document.getElementById('lres').style.display='block';
+  // Auto-update risk tab badge
+  setTimeout(()=>updateRiskTabBadge(cTrust(c,aJ,oJ).flags||[]),100);
+}
+
+// ── CROSS CHECK ──
+function doCC(){
+  if(!CC)return;
+  const ph=document.getElementById('vph').value.trim().replace(/\D/g,'');
+  const em=document.getElementById('vem').value.trim().toLowerCase();
+  const ad=document.getElementById('vad').value.trim().toLowerCase();
+  const fPh=(CC.telephone||'').replace(/\D/g,'');
+  const fa=`${CC.phyStreet||''} ${CC.phyCity||''} ${CC.phyState||''}`.toLowerCase();
+  const fe=(CC.email||CC.emailAddress||'').toLowerCase();
+  const res=[];
+  if(ph){const m=fPh&&ph&&fPh.includes(ph.slice(-7));res.push(`<div style="display:flex;align-items:center;gap:7px;font-size:13px;margin-bottom:5px;flex-wrap:wrap"><i class="ti ti-phone" style="color:var(--blue)"></i><span style="flex:1">Phone: <strong>${document.getElementById('vph').value}</strong></span>${m?bdg('✓ Matches','g'):bdg('✗ MISMATCH','r')}</div>`)}
+  if(em){const nf=!fe||fe==='—';const m=!nf&&(fe===em||fe.includes(em));res.push(`<div style="display:flex;align-items:center;gap:7px;font-size:13px;margin-bottom:5px;flex-wrap:wrap"><i class="ti ti-mail" style="color:var(--blue)"></i><span style="flex:1">Email: <strong>${em}</strong></span>${nf?bdg('No email on FMCSA','a'):m?bdg('✓ Matches','g'):bdg('✗ MISMATCH','r')}</div>`)}
+  if(ad){const m=fa&&ad&&(fa.includes(ad.slice(0,8))||ad.includes(fa.slice(0,8)));res.push(`<div style="display:flex;align-items:center;gap:7px;font-size:13px;margin-bottom:5px;flex-wrap:wrap"><i class="ti ti-map-pin" style="color:var(--blue)"></i><span style="flex:1">Address: <strong>${ad}</strong></span>${m?bdg('✓ Matches','g'):bdg('✗ MISMATCH','r')}</div>`)}
+  if(res.length){const el=document.getElementById('ccout');el.innerHTML=res.join('');el.style.display='block'}
+}
+
+// ── NOTES ──
+function loadNotes(){if(!CD)return;document.getElementById('mynote').value=mG('note:'+CD)||'';const link=document.getElementById('open-quote');if(link&&CC)link.href=`quoting.html?dot=${CD}&name=${encodeURIComponent(CC.legalName||'')}}`}
+function saveNote(){if(!CD)return;mS('note:'+CD,document.getElementById('mynote').value.trim());const s=document.getElementById('nsaved');s.style.display='flex';setTimeout(()=>s.style.display='none',2000)}
+
+// ── TAGS ──
+function setTag(tag){
+  if(!CD)return;
+  const cur=mG('tag:'+CD),nT=cur===tag?null:tag;
+  if(nT)mS('tag:'+CD,nT);else mD('tag:'+CD);
+  ['t','c','n'].forEach(t=>{const el=document.getElementById('tag-'+t);if(el)el.className=`tag tag-${t}${nT==={t:'trusted',c:'caution',n:'never'}[t]?' on':''}`});
+  if(nT==='trusted'){if(!myM.find(m=>m.dotNum===CD)){myM.push({c:CC,dotNum:CD,since:new Date().toLocaleString()});mS('monitor',myM);document.getElementById('mc').textContent=myM.length}const days=parseInt(mG('rvdays')||90);const{score}=cTrust(CC,CJ.aJ,CJ.oJ);mS('rv:'+CD,{dotNum:CD,name:CC.legalName,on:new Date().toLocaleString(),due:new Date(Date.now()+(days*86400000)).toLocaleDateString(),days,score});rCounts()}
+  if(nT==='never'){mS('bl:'+CD,{dotNum:CD,name:CC.legalName,reason:'Tagged Never again',ts:new Date().toLocaleString()});rCounts()}
+  if(!nT&&cur==='never')mD('bl:'+CD);
+}
+
+// ── FAVORITES ──
+function toggleFav(){if(!CD||!CC)return;const ex=mG('fav:'+CD);if(ex)mD('fav:'+CD);else mS('fav:'+CD,{dotNum:CD,name:CC.legalName,ts:new Date().toLocaleString()});const isFav=!ex;const fb=document.getElementById('fav-btn');fb.innerHTML=`<i class="ti ti-star${isFav?'-filled':''}"></i>`;fb.className=`fav${isFav?' on':''}`}
+function rFavs(){const favs=mK('fav:').map(k=>mG(k)).filter(Boolean);if(!favs.length){document.getElementById('favl').innerHTML='<div class="empty"><i class="ti ti-star"></i><p>No favorites yet.</p></div>';return}document.getElementById('favl').innerHTML=favs.map(f=>`<div class="hr" onclick="loadH('${f.dotNum}')"><div class="av" style="background:var(--amber-bg);color:var(--amber)">⭐</div><div style="flex:1;min-width:0"><div style="font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${f.name}</div><div style="font-size:11px;color:var(--text2)">DOT# ${f.dotNum}</div></div></div>`).join('')}
+
+// ── MONITOR ──
+function addMon(){if(!CC)return;if(!myM.find(m=>m.dotNum===CD)){myM.push({c:CC,dotNum:CD,since:new Date().toLocaleString()});mS('monitor',myM);document.getElementById('mc').textContent=myM.length}alert('Monitoring '+CC.legalName+'. Next lookup will flag any changes.')}
+function rMon(){if(!myM.length){document.getElementById('monl').innerHTML='<div class="empty"><i class="ti ti-bell"></i><p>No carriers monitored.</p></div>';return}document.getElementById('monl').innerHTML=myM.map(m=>`<div class="hr"><div class="av" style="background:var(--blue-bg);color:var(--blue)">${ini(m.c.legalName)}</div><div style="flex:1;min-width:0"><div style="font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${m.c.legalName}</div><div style="font-size:11px;color:var(--text2)">DOT# ${m.dotNum} · ${m.since}</div></div><div style="display:flex;gap:5px;flex-shrink:0"><button onclick="rC1('${m.dotNum}')" style="font-size:11px;padding:5px 9px"><i class="ti ti-refresh"></i></button><button onclick="rmM('${m.dotNum}')" style="font-size:11px;padding:5px 9px;color:var(--text2)"><i class="ti ti-x"></i></button></div></div>`).join('')}
+async function rC1(dotNum){if(!AK){alert('No API key.');return}const mon=myM.find(m=>m.dotNum===dotNum);if(!mon)return;try{const r=await fetchR(`https://mobile.fmcsa.dot.gov/qc/services/carriers/${dotNum}?webKey=${AK}`);const snap=await r.json();const c=snap?.content?.carrier||snap?.content;if(!c)throw new Error('Lookup failed');const old=mon.c,chg=[];if(old.telephone!==c.telephone)chg.push('Phone changed');if(old.phyStreet!==c.phyStreet)chg.push('Address changed');if(old.bipdInsuranceOnFile!==c.bipdInsuranceOnFile)chg.push('Insurance changed');if(old.allowedToOperate!==c.allowedToOperate)chg.push('Authority changed');if(chg.length)alert('Changes on '+c.legalName+':\n'+chg.join('\n'));else alert('No changes on '+c.legalName+'.');mon.c=c;mS('monitor',myM);rMon()}catch(e){alert('Re-check failed: '+e.message)}}
+async function recheckAll(){if(!myM.length){alert('No carriers monitored.');return}for(const m of myM)await rC1(m.dotNum)}
+function rmM(d){myM=myM.filter(m=>m.dotNum!==d);mS('monitor',myM);document.getElementById('mc').textContent=myM.length;rMon()}
+
+// ── BLACKLIST ──
+function addBL(){if(!CC||!CD)return;gp('blacklist',document.querySelector('[data-p=blacklist]'));setTimeout(()=>{document.getElementById('blf').style.display='block';document.getElementById('bl-dot').value=CD;document.getElementById('bl-name').value=CC.legalName||''},100)}
+function showBLF(){const f=document.getElementById('blf');f.style.display=f.style.display==='none'?'block':'none'}
+function saveBL(){const dot=document.getElementById('bl-dot').value.trim().replace(/[^0-9]/g,'');const name=document.getElementById('bl-name').value.trim();const reason=document.getElementById('bl-reason').value.trim();if(!dot){alert('Enter DOT/MC number.');return}if(!reason){alert('Enter a reason.');return}mS('bl:'+dot,{dotNum:dot,name,reason,ts:new Date().toLocaleString()});['bl-dot','bl-name','bl-reason'].forEach(id=>document.getElementById(id).value='');document.getElementById('blf').style.display='none';rCounts();rBL()}
+function bulkBL(){const raw=document.getElementById('bl-bulk').value.trim();if(!raw)return;const lines=raw.split('\n').map(l=>l.trim().replace(/[^0-9]/g,'')).filter(l=>l.length>4);if(!lines.length){alert('No valid numbers found.');return}lines.forEach(dot=>{if(!mG('bl:'+dot))mS('bl:'+dot,{dotNum:dot,name:'Bulk import',reason:'Bulk imported',ts:new Date().toLocaleString()})});document.getElementById('bl-bulk').value='';alert(lines.length+' carrier(s) added.');rCounts();rBL()}
+function rBL(){const entries=mK('bl:').map(k=>mG(k)).filter(Boolean).sort((a,b)=>new Date(b.ts||0)-new Date(a.ts||0));if(!entries.length){document.getElementById('bll').innerHTML='<div class="empty"><i class="ti ti-ban"></i><p>Blacklist is empty.</p></div>';return}document.getElementById('bll').innerHTML=entries.map(e=>`<div class="hr"><div class="av" style="background:var(--red-bg);color:var(--red)"><i class="ti ti-ban"></i></div><div style="flex:1;min-width:0"><div style="font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${e.name||'DOT# '+e.dotNum}</div><div style="font-size:11px;color:var(--text2)">${e.reason} · ${e.ts}</div></div><button onclick="rmBL('${e.dotNum}')" style="font-size:11px;padding:5px;color:var(--text2)"><i class="ti ti-x"></i></button></div>`).join('')}
+function rmBL(d){if(!confirm('Remove from blacklist?'))return;mD('bl:'+d);rCounts();rBL()}
+
+// ── RE-VET ──
+function rRevet(){const entries=mK('rv:').map(k=>mG(k)).filter(Boolean).sort((a,b)=>new Date(a.due||0)-new Date(b.due||0));const today=new Date();if(!entries.length){document.getElementById('rvetl').innerHTML='<div class="empty"><i class="ti ti-clock"></i><p>Tag a carrier as Trusted to start tracking.</p></div>';return}document.getElementById('rvetl').innerHTML=entries.map(e=>{const due=new Date(e.due||0),od=due<=today,dl=Math.ceil((due-today)/86400000);return`<div class="hr"><div class="av" style="background:${od?'var(--red-bg)':'var(--green-bg)'};color:${od?'var(--red)':'var(--green)'}">${od?'⚠️':'✓'}</div><div style="flex:1;min-width:0"><div style="font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${e.name}</div><div style="font-size:11px;color:${od?'var(--red)':'var(--text2)'};font-weight:${od?'700':'400'}">${od?'OVERDUE — re-vet now':'Due in '+dl+' day'+(dl!==1?'s':'')+' · '+e.due}</div></div><button onclick="loadFromDot('${e.dotNum}')" style="font-size:11px;padding:5px 10px;background:${od?'var(--red-bg)':'var(--bg)'};color:${od?'var(--red)':'var(--text)'}"><i class="ti ti-search"></i></button></div>`}).join('')}
+
+// ── HISTORY ──
+function renderRecent(){if(!myH.length){document.getElementById('recent-bar').style.display='none';return}document.getElementById('recent-list').innerHTML=myH.slice(0,8).map(h=>`<button class="rchip" onclick="loadH('${h.dotNum}')"><span style="font-weight:800;color:${sco(h.score)}">${h.score}</span><span style="max-width:100px;overflow:hidden;text-overflow:ellipsis">${h.c.legalName}</span></button>`).join('');document.getElementById('recent-bar').style.display='block'}
+function rHist(){const q=(document.getElementById('hsrch').value||'').toLowerCase();const fl=myH.filter(h=>!q||(h.c.legalName||'').toLowerCase().includes(q)||h.dotNum.includes(q));if(!fl.length){document.getElementById('histl').innerHTML='<div class="empty"><i class="ti ti-history"></i><p>'+(q?'No results.':'No lookups yet.')+'</p></div>';return}document.getElementById('histl').innerHTML=fl.map(h=>{const tag=mG('tag:'+h.dotNum);const tBdg=tag==='trusted'?bdg('Trusted','g'):tag==='caution'?bdg('Caution','a'):tag==='never'?bdg('Never','r'):'';return`<div class="hr" onclick="loadH('${h.dotNum}')"><div class="av" style="background:var(--blue-bg);color:var(--blue)">${ini(h.c.legalName)}</div><div style="flex:1;min-width:0"><div style="font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${h.c.legalName}</div><div style="font-size:11px;color:var(--text2)">${h.ts} ${tBdg}</div></div><span style="font-size:15px;font-weight:800;color:${sco(h.score)};flex-shrink:0">${h.score}</span></div>`}).join('')}
+function loadH(dotNum){const h=myH.find(x=>x.dotNum===dotNum);if(!h)return;document.getElementById('snum').value=dotNum;gp('lookup',document.querySelector('[data-p=lookup]'));renderAll(h.c,dotNum,h.bJ||{},h.aJ||{},h.oJ||{})}
+function loadFromDot(dotNum){document.getElementById('stype').value='dot';document.getElementById('snum').value=dotNum;gp('lookup',document.querySelector('[data-p=lookup]'));doLookup()}
+function clrH(){if(!confirm('Clear history?'))return;myH=[];mS('history',[]);document.getElementById('hc').textContent=0;renderRecent();rHist()}
+
+// ── COPY & PRINT ──
+function copySummary(){if(!CC)return;const{score}=cTrust(CC,CJ.aJ,CJ.oJ);const tag=mG('tag:'+CD);const note=mG('note:'+CD);const rU=(CC.safetyRating||'').toUpperCase();const rating=rU.includes('UNSATISFACTORY')?'Unsatisfactory':rU.includes('CONDITIONAL')?'Conditional':rU.includes('SATISFACTORY')?'Satisfactory':'Not rated';const lines=['═══════════════════════════════════',CC.legalName,'═══════════════════════════════════','DOT#: '+CD+(CC.mcMxFFNumbers?' | MC#: '+CC.mcMxFFNumbers:''),'Score: '+score+'/100 — '+slbl(score),'Safety: '+rating,'Insurance: '+(CC.bipdInsuranceOnFile==='Y'?'Active':'NOT ON FILE'),'Authority: '+(CC.allowedToOperate==='Y'?'Allowed':'RESTRICTED'),'Crashes: '+(CC.crashTotal||0)+' (24mo)','Phone: '+(CC.telephone||'—'),tag?'My tag: '+tag.toUpperCase():'',note?'Note: "'+note+'"':'','───────────────────────────────────','Checked: '+new Date().toLocaleString(),'═══════════════════════════════════'].filter(Boolean).join('\n');navigator.clipboard.writeText(lines).then(()=>{const b=event.target.closest('button');const o=b.innerHTML;b.innerHTML='<i class="ti ti-check"></i> Copied!';b.style.color='var(--green)';setTimeout(()=>{b.innerHTML=o;b.style.color=''},2000)}).catch(()=>alert('Could not copy.'))}
+function printReport(){if(!CC)return;const{score,flags,warns,passes}=cTrust(CC,CJ.aJ,CJ.oJ);const rU=(CC.safetyRating||'').toUpperCase();const rating=rU.includes('UNSATISFACTORY')?'Unsatisfactory':rU.includes('CONDITIONAL')?'Conditional':rU.includes('SATISFACTORY')?'Satisfactory':'Not rated';const sc=score>=75?'#15803d':score>=50?'#b45309':'#b91c1c';const vBg=score<35?'#fef2f2':score<55?'#fffbeb':'#f0fdf4';const vCo=score<35?'#b91c1c':score<55?'#b45309':'#15803d';const vTxt=score<35?'DO NOT USE':score<55?'USE WITH CAUTION':'GOOD TO USE';const tag=mG('tag:'+CD);const note=mG('note:'+CD);const w=window.open('','_blank','width=780,height=900');w.document.write(`<!DOCTYPE html><html><head><title>${CC.legalName}</title><style>body{font-family:-apple-system,sans-serif;max-width:680px;margin:0 auto;padding:28px 20px;color:#0f172a;font-size:13px}.v{background:${vBg};color:${vCo};border-radius:8px;padding:11px 15px;font-weight:800;font-size:15px;margin-bottom:16px}.sec{font-size:10px;font-weight:700;text-transform:uppercase;color:#94a3b8;margin:16px 0 7px;border-bottom:1px solid #e2e8f0;padding-bottom:3px}.row{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #f1f5f9}.lbl{color:#64748b}.val{font-weight:700}.flag{background:#fef2f2;color:#b91c1c;border-radius:5px;padding:5px 9px;margin-bottom:4px;font-size:12px}.warn{background:#fffbeb;color:#b45309;border-radius:5px;padding:5px 9px;margin-bottom:4px;font-size:12px}.pass{background:#f0fdf4;color:#15803d;border-radius:5px;padding:5px 9px;margin-bottom:4px;font-size:12px}@media print{body{padding:12px}}</style></head><body><div style="display:flex;align-items:center;gap:11px;margin-bottom:16px"><div style="width:40px;height:40px;border-radius:50%;background:#eff6ff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:14px;color:#1d4ed8">${ini(CC.legalName)}</div><div><div style="font-size:20px;font-weight:800">${CC.legalName}</div><div style="font-size:12px;color:#64748b">DOT# ${CD}${CC.mcMxFFNumbers?' · MC# '+CC.mcMxFFNumbers:''}</div></div></div><div class="v">${vTxt}</div><div style="margin-bottom:16px"><span style="font-size:46px;font-weight:900;color:${sc}">${score}</span><span style="font-size:13px;font-weight:800;color:${sc}"> / 100 — ${slbl(score)}</span></div><div class="sec">Key data</div><div class="row"><span class="lbl">Safety rating</span><span class="val">${rating}</span></div><div class="row"><span class="lbl">Allowed to operate</span><span class="val" style="color:${CC.allowedToOperate==='Y'?'#15803d':'#b91c1c'}">${CC.allowedToOperate==='Y'?'Yes':'NO'}</span></div><div class="row"><span class="lbl">Insurance</span><span class="val" style="color:${CC.bipdInsuranceOnFile==='Y'?'#15803d':'#b91c1c'}">${CC.bipdInsuranceOnFile==='Y'?'Active':'NOT ON FILE'}</span></div><div class="row"><span class="lbl">Phone</span><span class="val">${CC.telephone||'—'}</span></div><div class="row"><span class="lbl">Address</span><span class="val">${CC.phyStreet||'—'}, ${CC.phyCity||''} ${CC.phyState||''}</span></div><div class="row"><span class="lbl">Power units</span><span class="val">${CC.totalPowerUnits||0}</span></div><div class="row"><span class="lbl">Crashes (24mo)</span><span class="val" style="color:${parseInt(CC.crashTotal)>0?'#b91c1c':'inherit'}">${CC.crashTotal||0}</span></div>${flags.length?'<div class="sec">Critical flags</div>'+flags.map(f=>'<div class="flag">⚠ '+f.t+' — '+f.d+'</div>').join(''):''}${warns.length?'<div class="sec">Warnings</div>'+warns.map(ww=>'<div class="warn">▲ '+ww.t+'</div>').join(''):''}<div class="sec">Passing</div>${passes.map(p=>'<div class="pass">✓ '+p.t+'</div>').join('')}${tag?'<div class="sec">My tag</div><div style="font-weight:800;color:'+(tag==='trusted'?'#15803d':tag==='caution'?'#b45309':'#b91c1c')+'">'+tag.toUpperCase()+'</div>':''}${note?'<div style="background:#eff6ff;border-left:3px solid #1d4ed8;padding:7px 11px;margin-top:12px;font-style:italic;color:#1e40af">"'+note+'"</div>':''}<div style="margin-top:24px;padding-top:10px;border-top:1px solid #e2e8f0;color:#94a3b8;font-size:11px;text-align:center">Generated ${new Date().toLocaleString()} · FMCSA QCMobile · Top Deck Transportation</div><scr"+"ipt>window.onload=()=>window.print()<\/script></body></html>`);w.document.close()}
+
+// ── ONBOARDING ──
+const OB_DOCS=[{id:'w9',label:'W-9 / Vendor form',required:true,note:'Required for payment processing'},{id:'ins_bipd',label:'Insurance cert — BIPD liability',required:true,note:'Min $1M, Top Deck as cert holder'},{id:'ins_cargo',label:'Insurance cert — Cargo',required:true,note:'Min $100K, verify active dates'},{id:'ins_auto',label:'Insurance cert — Auto liability',required:true,note:'Must match FMCSA on file'},{id:'authority',label:'Operating authority letter',required:true,note:'Confirm MC# and DOT# match FMCSA'},{id:'agreement',label:'Signed carrier agreement',required:true,note:'Top Deck standard carrier agreement'},{id:'void_chq',label:'Void cheque / bank info',required:true,note:'For EFT payment setup'},{id:'driver_id',label:'Driver licence copy',required:false,note:'Recommended for new carriers'},{id:'cvor',label:'CVOR / safety certificate',required:false,note:'Canadian carriers'},{id:'od_cert',label:'OD / oversize certification',required:false,note:'Required if running oversize loads'},{id:'reefer',label:'Reefer calibration certificate',required:false,note:'Required for temp-controlled loads'}];
+function loadObTab(){if(!CD)return;const saved=mG('ob:'+CD)||{};document.getElementById('ob-list').innerHTML=OB_DOCS.map(doc=>{const checked=saved[doc.id]||false;return`<div style="display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px solid var(--border);flex-wrap:wrap"><input type="checkbox" ${checked?'checked':''} onchange="saveObCheck('${doc.id}',this.checked)" style="margin-top:2px;flex-shrink:0;width:16px;height:16px;cursor:pointer"><div style="flex:1;min-width:0"><div style="font-size:13px;font-weight:${doc.required?'700':'400'};color:${checked?'var(--text2)':'var(--text)'};text-decoration:${checked?'line-through':'none'}">${doc.label}${doc.required?' <span style="font-size:10px;color:var(--red);font-weight:700">REQUIRED</span>':''}</div><div style="font-size:11px;color:var(--text2);margin-top:2px">${doc.note}</div></div><span style="font-size:11px;padding:2px 8px;border-radius:20px;font-weight:700;background:${checked?'var(--green-bg)':'var(--bg2)'};color:${checked?'var(--green)':'var(--text3)'}">${checked?'Received':'Pending'}</span></div>`}).join('');document.getElementById('ob-notes').value=mG('ob-notes:'+CD)||''}
+function saveObCheck(docId,val){if(!CD)return;const saved=mG('ob:'+CD)||{};saved[docId]=val;mS('ob:'+CD,saved);loadObTab()}
+function saveObNotes(){if(!CD)return;mS('ob-notes:'+CD,document.getElementById('ob-notes').value.trim());const s=document.getElementById('ob-saved');s.style.display='flex';setTimeout(()=>s.style.display='none',2000)}
+function resetOb(){if(!CD||!confirm('Reset onboarding checklist?'))return;mD('ob:'+CD);loadObTab()}
+function genObPackage(){if(!CC||!CD)return;const name=CC.legalName||'Carrier';const saved=mG('ob:'+CD)||{};const missing=OB_DOCS.filter(d=>d.required&&!saved[d.id]);const received=OB_DOCS.filter(d=>saved[d.id]);const text=`Subject: Carrier Package Request — Top Deck Transportation\n\nHello,\n\nThank you for your interest in working with Top Deck Transportation.\nTo complete your onboarding, please send the following to linda@topdecktrans.com:\n\n${missing.length?'STILL REQUIRED:\n'+missing.map(d=>'  • '+d.label+' — '+d.note).join('\n'):'ALL DOCUMENTS RECEIVED — you are cleared to haul.'}\n${received.length?'\nAlready received:\n'+received.map(d=>'  ✓ '+d.label).join('\n'):''}\n\nCarrier details:\n  Company: ${name}\n  DOT#: ${CD}\n  MC#: ${CC.mcMxFFNumbers||'—'}\n\nPayment terms: NET 30 from delivery with signed POD.\n\nLinda Martinez\nTop Deck Transportation\n1502 Sutherland Ave, Kelowna BC V1Y 5Y6\nlinda@topdecktrans.com`;document.getElementById('ob-preview-content').textContent=text;document.getElementById('ob-preview').style.display='block';document.getElementById('ob-preview').scrollIntoView({behavior:'smooth'})}
+function copyOb(){navigator.clipboard.writeText(document.getElementById('ob-preview-content').textContent).then(()=>{const b=event.target.closest('button');const o=b.innerHTML;b.innerHTML='<i class="ti ti-check"></i> Copied!';b.style.color='var(--green)';setTimeout(()=>{b.innerHTML=o;b.style.color=''},2000)}).catch(()=>alert('Could not copy.'))}
+
+// ── START ──
+
+// ═══════════════════════════════════════════════════
+// RISK & COMPLAINTS ENGINE
+// ═══════════════════════════════════════════════════
+
+function loadRiskTab() {
+  if(!CC||!CD) return;
+  const name = CC.legalName||'';
+  const mc = CC.mcMxFFNumbers||'';
+  const dot = CD;
+  const encName = encodeURIComponent(name);
+
+  // ── Risk summary ──
+  const riskScore = calcRiskScore();
+  const rsEl = document.getElementById('risk-summary');
+  rsEl.innerHTML = `<div class="vrd ${riskScore.cls}">
+    <div style="font-size:24px;flex-shrink:0">${riskScore.icon}</div>
+    <div>
+      <div style="font-size:15px;font-weight:800">${riskScore.title}</div>
+      <div style="font-size:12px;opacity:.85;margin-top:2px">${riskScore.sub}</div>
+    </div>
+  </div>`;
+
+  // ── External database links ──
+  const mcClean = (mc||'').replace(/[^0-9]/g,'');
+  const links = [
+    {
+      icon:'🏛️',
+      name:'FMCSA SAFER — Official record',
+      desc:'Authority, insurance, safety rating, crashes, inspections',
+      url:`https://safer.fmcsa.dot.gov/query.asp?query_type=queryCarrierSnapshot&query_param=USDOT&query_string=${dot}`,
+      badge:'Government',
+      bclass:'bb'
+    },
+    {
+      icon:'📋',
+      name:'FMCSA NCCDB — Consumer complaints',
+      desc:'Formal complaints filed against this carrier (updated Sept 2025 — now includes double brokering)',
+      url:`https://nccdb.fmcsa.dot.gov/nccdb/complaintsearch.aspx?DOTNumber=${dot}`,
+      badge:'Government',
+      bclass:'bb'
+    },
+    {
+      icon:'🔎',
+      name:'CarrierSource — Broker reviews & fraud flags',
+      desc:'Crowdsourced reviews from brokers + public double brokering flag list',
+      url:`https://www.carriersource.io/carriers/${mcClean||dot}`,
+      badge:'Free',
+      bclass:'bg'
+    },
+    {
+      icon:'📊',
+      name:'eCarrierCheck — Risk profile',
+      desc:'Free risk score, compliance check, fraud indicators',
+      url:`https://www.ecarriercheck.com/carrier/${mcClean||dot}`,
+      badge:'Free',
+      bclass:'bg'
+    },
+    {
+      icon:'🚛',
+      name:'FMCSA SMS — CSA scores & inspections',
+      desc:'Detailed inspection history, violations, OOS rates by BASIC category',
+      url:`https://ai.fmcsa.dot.gov/SMS/Carrier/${dot}/Overview.aspx`,
+      badge:'Government',
+      bclass:'bb'
+    },
+    {
+      icon:'🔍',
+      name:'FMCSA Licensing & Insurance',
+      desc:'Verify active authority, insurance filings, bond status',
+      url:`https://li-public.fmcsa.dot.gov/LIVIEW/pkg_carrquery.prc_carrlist?n_dotno=${dot}`,
+      badge:'Government',
+      bclass:'bb'
+    },
+    {
+      icon:'📰',
+      name:'DOT Inspector General — Fraud reports',
+      desc:'Federal fraud investigations and enforcement actions',
+      url:`https://www.oig.dot.gov/library-item/5405`,
+      badge:'Government',
+      bclass:'bb'
+    },
+  ];
+
+  document.getElementById('risk-links').innerHTML = links.map(l=>`
+    <a href="${l.url}" target="_blank" rel="noopener" style="text-decoration:none">
+      <div style="display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid var(--border);cursor:pointer" onmouseover="this.style.background='var(--bg2)'" onmouseout="this.style.background=''">
+        <span style="font-size:18px;flex-shrink:0;margin-top:1px">${l.icon}</span>
+        <div style="flex:1;min-width:0">
+          <div style="font-size:13px;font-weight:700;color:var(--blue);display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+            ${l.name} <span class="bdg ${l.bclass}" style="font-size:10px">${l.badge}</span>
+          </div>
+          <div style="font-size:11px;color:var(--text2);margin-top:2px">${l.desc}</div>
+        </div>
+        <i class="ti ti-external-link" style="color:var(--text3);flex-shrink:0;margin-top:2px"></i>
+      </div>
+    </a>
+  `).join('');
+
+  // ── Web search buttons ──
+  const searches = [
+    { label:'Complaints & fraud', q:`"${name}" carrier complaint fraud scam` },
+    { label:'Double brokering', q:`"${name}" double broker rebrokering` },
+    { label:'Cargo theft', q:`"${name}" cargo theft stolen freight` },
+    { label:'Payment issues', q:`"${name}" carrier unpaid invoice payment problem` },
+    { label:'Abandoned loads', q:`"${name}" abandoned load left freight` },
+    { label:'MC# '+mcClean+' reviews', q:`MC${mcClean} carrier review` },
+  ];
+
+  document.getElementById('risk-search-btns').innerHTML = searches.map(s=>`
+    <a href="https://www.google.com/search?q=${encodeURIComponent(s.q)}" target="_blank" rel="noopener" style="text-decoration:none">
+      <button style="font-size:11px;padding:5px 10px;background:var(--blue-bg);color:var(--blue);border-color:var(--blue-b)">
+        <i class="ti ti-search"></i> ${s.label}
+      </button>
+    </a>
+  `).join('');
+
+  // ── FMCSA risk factors ──
+  const factors = [];
+  const cr = parseInt(CC.crashTotal)||0;
+  const units = parseInt(CC.totalPowerUnits)||1;
+  const mcsDate = CC.mcs150Date||'';
+  const mcsYear = parseInt(mcsDate.split('/').pop())||0;
+  const yr = new Date().getFullYear();
+  const age = mcsYear>0?yr-mcsYear:null;
+  const rU = (CC.safetyRating||'').toUpperCase();
+
+  if(CC.allowedToOperate==='N') factors.push({icon:'🚫',level:'critical',text:'NOT allowed to operate — FMCSA has restricted this carrier'});
+  if(CC.bipdInsuranceOnFile!=='Y') factors.push({icon:'⚠️',level:'critical',text:'No BIPD insurance on file — you have no coverage if they damage freight'});
+  if(rU.includes('UNSATISFACTORY')) factors.push({icon:'🚫',level:'critical',text:'Unsatisfactory safety rating — worst FMCSA rating possible'});
+  if(rU.includes('CONDITIONAL')) factors.push({icon:'⚠️',level:'high',text:'Conditional safety rating — open safety issues'});
+  if(cr>0&&units>0&&cr/units>0.3) factors.push({icon:'💥',level:'high',text:`High crash rate: ${cr} crashes for ${units} power units in 24 months`});
+  if(age===0) factors.push({icon:'🆕',level:'high',text:'Brand new authority this year — no track record, primary fraud vector'});
+  else if(age===1) factors.push({icon:'⚡',level:'medium',text:'Less than 2 years old — limited history, verify independently'});
+  if(parseInt(CC.totalPowerUnits)===0) factors.push({icon:'👻',level:'high',text:'Zero power units reported — possible shell company or identity theft setup'});
+  if((CC.email||'').match(/@(gmail|yahoo|hotmail|outlook|aol|icloud|live)\./i)) factors.push({icon:'📧',level:'medium',text:'Free email provider on FMCSA — easy to hijack, verify contact independently'});
+  if(!CC.telephone) factors.push({icon:'📵',level:'medium',text:'No phone number on FMCSA — red flag for identity theft'});
+
+  // Check if they have broker authority too
+  const aData = CJ.aJ?.content?.Carrier||CJ.aJ?.content||{};
+  const aList = Array.isArray(aData)?aData:[aData];
+  const hasBroker = aList.some(a=>a.brokerAuthorityStatus==='A');
+  if(hasBroker) factors.push({icon:'🔄',level:'medium',text:'Also holds broker authority — verify they are hauling your load directly and not rebrokering it'});
+
+  const colors = {critical:'var(--red)',high:'var(--amber)',medium:'var(--blue)',ok:'var(--green)'};
+  const bgs = {critical:'var(--red-bg)',high:'var(--amber-bg)',medium:'var(--blue-bg)',ok:'var(--green-bg)'};
+
+  if(factors.length){
+    document.getElementById('risk-fmcsa-factors').innerHTML = factors.map(f=>`
+      <div style="display:flex;align-items:flex-start;gap:9px;padding:8px 10px;background:${bgs[f.level]};border-radius:var(--r);margin-bottom:6px;font-size:13px">
+        <span style="flex-shrink:0;font-size:15px">${f.icon}</span>
+        <span style="color:${colors[f.level]};font-weight:600">${f.text}</span>
+      </div>`).join('');
+  } else {
+    document.getElementById('risk-fmcsa-factors').innerHTML = '<div style="font-size:13px;color:var(--green);padding:8px 0">✓ No major risk signals found in FMCSA data.</div>';
+  }
+
+  // ── What to watch for based on carrier profile ──
+  const watchItems = [];
+  if(age<=1) watchItems.push('NEW CARRIER: Always call the shipper directly to confirm this carrier was dispatched by you — new carriers are the #1 fraud vector.');
+  if(hasBroker) watchItems.push('DOUBLE BROKER RISK: They have broker authority. Before confirming, call the driver directly and verify the truck is physically going to pickup — not rebrokering your load.');
+  if(units<3) watchItems.push('SMALL FLEET: 1-2 trucks. If they go out of service or have a breakdown you have no backup. Have a Plan B carrier ready.');
+  if(cr>2) watchItems.push('CRASH HISTORY: ' + cr + ' crashes in 24 months. Verify their insurance is current and adequate for your freight value.');
+  if(age>=3) watchItems.push('ESTABLISHED CARRIER: Good operating history. Still verify insurance cert expiry and current authority before each load.');
+  watchItems.push('ALWAYS: Get a Certificate of Insurance naming Top Deck Transportation before the first load. Call the insurance company to verify it is real.');
+  watchItems.push('ALWAYS: Confirm driver name, truck plate, and expected arrival time before release of freight.');
+
+  document.getElementById('risk-watchlist').innerHTML = watchItems.map(w=>`
+    <div style="display:flex;gap:9px;padding:7px 0;border-bottom:1px solid var(--border);font-size:13px">
+      <span style="flex-shrink:0;color:var(--amber)">→</span>
+      <span>${w}</span>
+    </div>`).join('');
+
+  // ── Risk notes ──
+  document.getElementById('risk-note').value = mG('risknote:'+CD)||'';
+
+  // ── Update tab badge ──
+  updateRiskTabBadge(factors);
+}
+
+function calcRiskScore() {
+  if(!CC) return {cls:'vrd-pass',icon:'—',title:'No data',sub:''};
+  const cr = parseInt(CC.crashTotal)||0;
+  const units = Math.max(1,parseInt(CC.totalPowerUnits)||1);
+  const mcsYear = parseInt((CC.mcs150Date||'').split('/').pop())||0;
+  const age = mcsYear>0?new Date().getFullYear()-mcsYear:null;
+  const rU = (CC.safetyRating||'').toUpperCase();
+  let risk = 0;
+  if(CC.allowedToOperate==='N') risk+=40;
+  if(CC.bipdInsuranceOnFile!=='Y') risk+=30;
+  if(rU.includes('UNSATISFACTORY')) risk+=35;
+  if(rU.includes('CONDITIONAL')) risk+=15;
+  if(cr>0&&cr/units>0.3) risk+=15;
+  if(age===0) risk+=25;
+  else if(age===1) risk+=10;
+  if(parseInt(CC.totalPowerUnits)===0) risk+=20;
+  if(!CC.telephone) risk+=10;
+  if((CC.email||'').match(/@(gmail|yahoo|hotmail|outlook|aol)\./i)) risk+=10;
+  if(risk>=50) return {cls:'vrd-fail',icon:'🚨',title:'HIGH RISK carrier',sub:'Multiple serious risk factors. Verify everything independently before using.'};
+  if(risk>=25) return {cls:'vrd-warn',icon:'⚠️',title:'MODERATE RISK — proceed carefully',sub:'Some risk factors present. Do your homework before booking.'};
+  return {cls:'vrd-pass',icon:'✅',title:'Lower risk profile',sub:'No major FMCSA risk signals. Still check the databases below.'};
+}
+
+function updateRiskTabBadge(factors) {
+  const critical = factors.filter(f=>f.level==='critical').length;
+  const high = factors.filter(f=>f.level==='high').length;
+  const tab = document.getElementById('risk-tab');
+  if(!tab) return;
+  if(critical>0) tab.innerHTML = `⚠️ Risk <span style="background:var(--red);color:#fff;font-size:10px;padding:1px 5px;border-radius:10px">${critical} critical</span>`;
+  else if(high>0) tab.innerHTML = `⚠️ Risk <span style="background:var(--amber);color:#fff;font-size:10px;padding:1px 5px;border-radius:10px">${high} high</span>`;
+  else tab.innerHTML = '⚠️ Risk <span style="background:var(--green);color:#fff;font-size:10px;padding:1px 5px;border-radius:10px">✓</span>';
+}
+
+function saveRiskNote() {
+  if(!CD) return;
+  mS('risknote:'+CD, document.getElementById('risk-note').value.trim());
+  const s=document.getElementById('risk-note-saved');
+  s.style.display='block';setTimeout(()=>s.style.display='none',2000);
+}
+
+
+init();
+</script>
+</body>
+</html>
