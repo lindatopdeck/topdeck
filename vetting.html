@@ -577,8 +577,35 @@ async function doLookup(){
     let dn=num;
     if(type==='mc'){
       let ok=false;
-      try{const r=await fetchR(`https://mobile.fmcsa.dot.gov/qc/services/carriers/docket-number/${num}?webKey=${AK}`);const d=await r.json();const content=d?.content?.Carrier||d?.content;const items=Array.isArray(content)?content:(content?[content]:[]);for(const item of items){const dot=item?.dotNumber||item?.DOTNumber;if(dot){dn=String(dot);ok=true;break}}}catch{}
-      if(!ok)throw new Error(`MC #${num} not found. Try the DOT number instead.`);
+      // Method 1: docket-number endpoint
+      try{
+        const r=await fetchR(`https://mobile.fmcsa.dot.gov/qc/services/carriers/docket-number/${num}?webKey=${AK}`);
+        const d=await r.json();
+        // Handle all possible response formats
+        let items=[];
+        if(d?.content?.Carrier) items=Array.isArray(d.content.Carrier)?d.content.Carrier:[d.content.Carrier];
+        else if(Array.isArray(d?.content)) items=d.content;
+        else if(d?.content&&typeof d.content==='object') items=[d.content];
+        for(const item of items){
+          const dot=item?.dotNumber||item?.DOTNumber||item?.dot_number||item?.usdot;
+          if(dot){dn=String(dot);ok=true;break;}
+        }
+      }catch(e){}
+      // Method 2: try direct lookup with MC as DOT (some carriers have matching numbers)
+      if(!ok){
+        try{
+          const r2=await fetchR(`https://mobile.fmcsa.dot.gov/qc/services/carriers/${num}?webKey=${AK}`);
+          const d2=await r2.json();
+          const c2=d2?.content?.carrier||d2?.content;
+          if(c2?.legalName){dn=num;ok=true;}
+        }catch(e){}
+      }
+      // Method 3: name search fallback — tell user to try DOT
+      if(!ok){
+        showE(`MC #${num} could not be resolved automatically. Try searching by DOT# instead — you can find the DOT# on the carrier's paperwork or at safer.fmcsa.dot.gov`);
+        document.getElementById('lload').style.display='none';
+        return;
+      }
     }
     const blEntry=mG('bl:'+dn);
     if(blEntry){document.getElementById('lload').style.display='none';showE(`⛔ BLACKLISTED: ${blEntry.name||dn} — ${blEntry.reason}`);return}
